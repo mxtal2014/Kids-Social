@@ -968,6 +968,7 @@
     
   </style>
 </head>
+
 <body>
   <div class="container">
     <!-- 頂部主視覺 -->
@@ -1051,6 +1052,7 @@
         <span class="stat-pill">📚 題庫進度：<strong id="seenCountText">0</strong> / 100 題</span>
         <span class="stat-pill">🎯 本回合：第 <strong id="roundRangeText">1～20</strong> 題</span>
         <span class="stat-pill" id="roundResetBadge" style="display:none; background:#fef3c7; border-color:#fcd34d; color:#92400e;">✨ 已完成一輪，已重置題池！</span>
+		<span class="stat-pill">👁️ 瀏覽次數：<strong id="viewCountText">0</strong> 次</span>
       </div>
       <div class="btn-group">
         <button type="button" class="btn-save" id="btnSaveBar">💾 儲存學習紀錄 (JSON)</button>
@@ -2597,6 +2599,22 @@
         });
       })();
     </script>
+
+<script>
+  (function () {
+    const VIEW_COUNT_KEY = "kids_social_view_count_v1";
+    const el = document.getElementById("viewCountText");
+    let count = 0;
+    try {
+      count = parseInt(localStorage.getItem(VIEW_COUNT_KEY) || "0", 10) || 0;
+      count += 1;
+      localStorage.setItem(VIEW_COUNT_KEY, String(count));
+    } catch (e) {
+      count = 1;
+    }
+    if (el) el.textContent = String(count);
+  })();
+</script>
 
 </body>
 </html>
