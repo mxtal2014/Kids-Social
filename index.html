@@ -1,0 +1,2602 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>兒童社交媒體使用與安全素養練習題庫 (2026.12 by wu.lc)</title>
+  <style>
+    :root {
+      --bg-page: #f0f9ff;
+      --bg-card: #ffffff;
+      --bg-soft: #f4faff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #e0e7ff;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --border: #cbd5e1;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-sm: 10px;
+      --m1: #0284c7;
+      --m1-bg: #e0f2fe;
+      --m2: #e11d48;
+      --m2-bg: #ffe4e6;
+      --m3: #7c3aed;
+      --m3-bg: #ede9fe;
+      --m4: #0d9488;
+      --m4-bg: #ccfbf1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, #e0e7ff 0%, #f0f9ff 38%, #f8fafc 100%);
+      color: var(--text-main);
+      font-size: 18px;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    body.large-text { font-size: 20.5px; }
+    body.large-text .q-text { font-size: 1.3rem; }
+    body.large-text .opt-btn { font-size: 1.14rem; }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 76px;
+    }
+
+    /* 頂部主視覺 */
+    .hero {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 48%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: 0 14px 34px rgba(49, 46, 129, 0.24);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .hero::after {
+      content: "📱";
+      position: absolute;
+      right: 18px;
+      bottom: 4px;
+      font-size: 92px;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.72rem;
+      line-height: 1.28;
+      letter-spacing: 0.4px;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 1rem;
+      opacity: 0.96;
+      max-width: 710px;
+    }
+
+    /* 可摺疊共學指南 */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    details.guide-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+    }
+
+    details.guide-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      user-select: none;
+    }
+
+    details.guide-card summary::-webkit-details-marker { display: none; }
+
+    details.guide-card[open] summary {
+      background: #e0e7ff;
+      color: #312e81;
+      border-bottom: 1px solid #c7d2fe;
+    }
+
+    .guide-body {
+      padding: 14px 18px 18px;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    .guide-body ol, .guide-body ul { margin: 6px 0 0; padding-left: 20px; }
+    .guide-body li { margin-bottom: 6px; }
+
+    /* 控制列 */
+    .control-bar {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stats-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .stat-pill {
+      background: var(--bg-soft);
+      border: 1px solid #c7d2fe;
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-pill strong { color: var(--primary); }
+
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      transition: transform 0.12s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary {
+      background: #e0e7ff;
+      color: #3730a3;
+      padding: 10px 16px;
+      font-size: 0.96rem;
+      border: 1px solid #c7d2fe;
+    }
+
+    .btn-secondary:hover { background: #c7d2fe; }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      border-radius: 999px;
+    }
+
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .btn-outline {
+      background: #fff;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 9px 15px;
+      font-size: 0.9rem;
+    }
+
+    .btn-outline:hover { background: #f1f5f9; }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: #64748b;
+      border: 1px solid #cbd5e1;
+      padding: 9px 15px;
+      font-size: 0.9rem;
+    }
+
+    .btn-danger-outline:hover {
+      background: #fef2f2;
+      color: var(--danger);
+      border-color: #fca5a5;
+    }
+
+    /* 進度條 */
+    .progress-wrap {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      position: sticky;
+      top: 10px;
+      z-index: 25;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #06b6d4);
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    .quick-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+    .dot-btn {
+      width: 36px;
+      height: 32px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border: 1px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .dot-btn.answered { background: var(--primary-soft); color: var(--primary-hover); border-color: #a5b4fc; }
+    .dot-btn.correct { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
+    .dot-btn.wrong { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+
+    /* 成績總覽 */
+    .result-banner {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid #a5b4fc;
+      display: none;
+    }
+
+    .result-banner.show { display: block; animation: fadeSlideIn 0.35s ease; }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; }
+
+    .score-circle {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4f46e5, #0284c7);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.28);
+    }
+
+    .score-circle .score-num { font-size: 2.3rem; font-weight: 800; line-height: 1; }
+    .score-circle .score-label { font-size: 0.92rem; opacity: 0.94; margin-top: 4px; }
+
+    .result-info { flex: 1; min-width: 240px; }
+
+    .badge-title {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #92400e;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      margin-bottom: 6px;
+    }
+
+    .result-info h2 { margin: 0 0 6px; font-size: 1.42rem; }
+    .result-info p { margin: 0; color: var(--text-muted); }
+
+    .module-stats {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 10px;
+    }
+
+    .mod-stat-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+
+    .mod-stat-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+
+    .mod-bar { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .mod-bar-fill { height: 100%; background: #4f46e5; border-radius: 999px; }
+
+    .result-actions {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      user-select: none;
+      background: #f8fafc;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .toggle-label input { width: 18px; height: 18px; accent-color: var(--danger); cursor: pointer; }
+
+    /* 題目卡片 */
+    .quiz-list { display: flex; flex-direction: column; gap: 20px; }
+
+    .q-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      border: 2px solid #e2e8f0;
+      transition: border-color 0.2s ease;
+    }
+
+    .q-card.is-correct { border-color: var(--success-border); background: #fbfffd; }
+    .q-card.is-wrong { border-color: var(--danger-border); background: #fffbfb; }
+    .q-card.hidden-by-filter { display: none; }
+
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-index-wrap { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .q-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .q-id { font-size: 0.86rem; color: #64748b; font-weight: 600; }
+
+    .cat-tag { font-size: 0.86rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+    .cat-1 { background: var(--m1-bg); color: var(--m1); }
+    .cat-2 { background: var(--m2-bg); color: var(--m2); }
+    .cat-3 { background: var(--m3-bg); color: var(--m3); }
+    .cat-4 { background: var(--m4-bg); color: var(--m4); }
+
+    .status-chip { font-size: 0.88rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; }
+    .status-correct { background: var(--success-bg); color: var(--success); }
+    .status-wrong { background: var(--danger-bg); color: var(--danger); }
+
+    /* 多媒體情境舞台 */
+    .media-stage {
+      background: #0f172a;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 16px;
+      border: 2px solid #1e293b;
+      color: #f8fafc;
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(250px, 1.3fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .svg-frame {
+      background: #1e293b;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 158px;
+      border: 1px solid #334155;
+    }
+
+    .svg-frame svg { width: 100%; height: 100%; max-height: 180px; display: block; }
+
+    .film-frame {
+      background: #020617;
+      border-radius: var(--radius-sm);
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .film-canvas { width: 100%; height: 124px; display: block; }
+
+    .film-scrubber {
+      width: 100%;
+      height: 5px;
+      background: #334155;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .film-scrubber-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa);
+    }
+
+    .film-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      background: #1e293b;
+      font-size: 0.84rem;
+    }
+
+    .film-caption {
+      color: #e2e8f0;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .film-btns { display: flex; gap: 6px; flex-shrink: 0; }
+
+    .btn-mini {
+      background: #334155;
+      color: #f8fafc;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      border-radius: 6px;
+    }
+
+    .btn-mini:hover { background: #475569; }
+    .btn-mini.active { background: #4f46e5; color: #fff; }
+
+    .q-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 15px;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    .options-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      color: var(--text-main);
+      border: 2px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 13px 16px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) { background: #eef2ff; border-color: #818cf8; }
+
+    .opt-btn .opt-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.94rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-btn.selected { background: #e0e7ff; border-color: #4f46e5; color: #1e1b4b; }
+    .opt-btn.selected .opt-letter { background: #4f46e5; color: #fff; }
+    .opt-btn:disabled { cursor: default; }
+
+    .opt-btn.review-correct { background: var(--success-bg); border-color: #22c55e; color: #14532d; }
+    .opt-btn.review-correct .opt-letter { background: #16a34a; color: #fff; }
+
+    .opt-btn.review-wrong { background: var(--danger-bg); border-color: #ef4444; color: #7f1d1d; }
+    .opt-btn.review-wrong .opt-letter { background: #dc2626; color: #fff; }
+
+    /* 解析框 */
+    .explanation-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      background: #f8fafc;
+      border-left: 5px solid var(--primary);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+
+    .explanation-box.correct { background: #f0fdf4; border-left-color: #16a34a; }
+    .explanation-box.wrong { background: #fef2f2; border-left-color: #dc2626; }
+    .exp-row { margin-bottom: 6px; }
+
+    .exp-tip {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: #92400e;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* 底部提交列 */
+    .submit-footer {
+      margin-top: 26px;
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .submit-hint { font-size: 0.98rem; color: var(--text-muted); font-weight: 600; }
+
+    .btn-submit-lg {
+      background: linear-gradient(135deg, #16a34a, #0284c7);
+      color: #fff;
+      padding: 14px 28px;
+      font-size: 1.1rem;
+      border-radius: var(--radius-md);
+      box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25);
+    }
+
+    .btn-submit-lg:hover { background: linear-gradient(135deg, #15803d, #0369a1); }
+
+    .page-footer {
+      margin-top: 32px;
+      text-align: center;
+      color: #64748b;
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* 彈窗與 Toast */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal-box {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+      text-align: center;
+    }
+
+    .modal-box h3 { margin: 0 0 10px; font-size: 1.3rem; }
+    .modal-box p { margin: 0 0 20px; color: var(--text-muted); }
+    .modal-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 720px) {
+      .media-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      body { font-size: 17px; }
+      .hero h1 { font-size: 1.42rem; }
+      .q-card { padding: 18px 15px; }
+      .submit-footer { flex-direction: column; align-items: stretch; text-align: center; }
+    }
+  
+    /* === 統一格式覆寫（依 image 1 / image 2） === */
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #e0e7ff;
+    }
+    .hero {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 48%, #0284c7 100%) !important;
+    }
+    .hero::after {
+      content: "📱" !important;
+    }
+    .control-bar {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 12px !important;
+      padding: 14px 18px !important;
+    }
+    .control-bar .stats-group {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 10px !important;
+      align-items: center !important;
+    }
+    .control-bar .stat-pill {
+      background: #f0f7ff !important;
+      border: 1px solid #dbeafe !important;
+      border-radius: 999px !important;
+      padding: 7px 15px !important;
+      font-size: 0.95rem !important;
+      font-weight: 700 !important;
+      color: #0f172a !important;
+    }
+    .control-bar .stat-pill strong {
+      color: #2563eb !important;
+    }
+    .control-bar .btn-group {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 10px !important;
+      align-items: center !important;
+    }
+    .control-bar .btn-save,
+    .control-bar #btnSaveJsonTop,
+    .control-bar #btnSaveBar,
+    .control-bar #btnExportJson {
+      background: #dcfce7 !important;
+      color: #166534 !important;
+      border: 1.5px solid #86efac !important;
+      border-radius: 12px !important;
+      padding: 10px 16px !important;
+      font-size: 0.95rem !important;
+      font-weight: 800 !important;
+      box-shadow: none !important;
+    }
+    .control-bar .btn-secondary,
+    .control-bar #btnRefreshQuiz {
+      background: #e0f2fe !important;
+      color: #0369a1 !important;
+      border: 1.5px solid #bae6fd !important;
+      border-radius: 12px !important;
+      padding: 10px 16px !important;
+      font-size: 0.95rem !important;
+      font-weight: 800 !important;
+      box-shadow: none !important;
+    }
+    .page-footer {
+      margin-top: 28px !important;
+      padding: 18px 20px !important;
+      background: #ffffff !important;
+      border-radius: 18px !important;
+      border: 1px solid #e2e8f0 !important;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05) !important;
+      text-align: center !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 14px !important;
+    }
+    .page-footer .footer-note {
+      color: #334155 !important;
+      font-size: 0.98rem !important;
+      font-weight: 600 !important;
+    }
+    .page-footer .footer-actions {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      gap: 12px !important;
+    }
+    .page-footer .footer-btn {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-radius: 12px !important;
+      padding: 10px 20px !important;
+      font-size: 0.96rem !important;
+      font-weight: 800 !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
+    }
+    .page-footer .footer-btn:hover {
+      background: #f8fafc !important;
+      border-color: #94a3b8 !important;
+    }
+    
+  
+    /* === 題型選擇與學生資料欄 + PDF 列印樣式 === */
+    .student-exam-bar {
+      background: #ffffff;
+      border: 2px solid #93c5fd;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .exam-bar-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: #1e3a8a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .exam-bar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .form-field label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #334155;
+    }
+    .form-field input,
+    .form-field select {
+      font-family: inherit;
+      font-size: 0.98rem;
+      padding: 9px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .form-field input:focus,
+    .form-field select:focus {
+      border-color: #2563eb;
+      background: #ffffff;
+    }
+    .btn-pdf {
+      background: linear-gradient(135deg, #dc2626, #ea580c) !important;
+      color: #ffffff !important;
+      padding: 10px 18px !important;
+      font-size: 0.96rem !important;
+      border-radius: 12px !important;
+      font-weight: 800 !important;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22) !important;
+    }
+    .btn-pdf:hover {
+      filter: brightness(1.06);
+    }
+    .pdf-student-header {
+      display: none;
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      font-size: 1rem;
+      color: #0f172a;
+    }
+    @media print {
+      body {
+        background: #ffffff !important;
+        font-size: 12pt !important;
+        line-height: 1.45 !important;
+      }
+      .hero .btn-group,
+      .control-bar,
+      .progress-wrap,
+      .guide-grid,
+      .animation-card,
+      .student-exam-bar,
+      .result-actions,
+      .submit-footer,
+      .page-footer,
+      .modal-overlay,
+      .toast,
+      #confettiCanvas,
+      .media-stage .film-controls,
+      .media-stage .anim-controls,
+      .media-stage .film-scrubber {
+        display: none !important;
+      }
+      .pdf-student-header {
+        display: block !important;
+      }
+      .hero {
+        box-shadow: none !important;
+        padding: 16px 20px !important;
+        margin-bottom: 12px !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .result-banner.show {
+        display: block !important;
+        box-shadow: none !important;
+        border: 2px solid #2563eb !important;
+        page-break-inside: avoid;
+      }
+      .q-card {
+        display: block !important;
+        box-shadow: none !important;
+        border: 1.5px solid #94a3b8 !important;
+        padding: 12px 16px !important;
+        margin-bottom: 12px !important;
+        page-break-inside: avoid;
+      }
+      .q-card.hidden-by-filter {
+        display: block !important;
+      }
+      .explanation-box {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 頂部主視覺 -->
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>兒童社交媒體使用與安全素養練習題庫</h1>
+          <p>共 100 題四大模組完整題庫！結合 SVG 情境插畫、Canvas 互動短片播放器與溫和音效，每次重新整理都會自動抽出全新 10 題。2026.12 by wu.lc</p>
+        </div>
+        <div class="btn-group">
+          <button type="button" class="btn-ghost" id="btnFontToggle" title="切換大字體模式">🔤 字體：標準</button>
+          <button type="button" class="btn-ghost" id="btnSoundToggle" title="切換作答與交卷音效">🔇 音效：靜音</button>
+          <button type="button" class="btn-ghost" id="btnResetTop" title="清除已做過的題目紀錄">🗑️ 重置紀錄</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 可摺疊家長與教師共學指南 -->
+    <section class="guide-grid" aria-label="共學指南">
+      <details class="guide-card" open>
+        <summary>
+          <span>🛡️ 社群安全四句口訣</span>
+          <span>▾</span>
+        </summary>
+        <div class="guide-body">
+          <ol>
+            <li><strong>隱私留白</strong>：不貼校名、住址、定位與他人照片。</li>
+            <li><strong>情緒降溫</strong>：被排擠或情勒時先停筆，留截圖找大人。</li>
+            <li><strong>看懂推播</strong>：熱門、濾鏡與業配不等於真實或完美。</li>
+            <li><strong>鎖門查證</strong>：開雙重驗證，不點可疑連結與抽獎。</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="guide-card">
+        <summary>
+          <span>👨‍👩‍👧 家長與教師共學指南</span>
+          <span>▾</span>
+        </summary>
+        <div class="guide-body">
+          <ul>
+            <li><strong>看短片聊細節</strong>：先按 Canvas 播放觀察字幕與警示，再一起選答案。</li>
+            <li><strong>一起檢視帳號設定</strong>：做完 10 題後，實際陪孩子檢查隱私與通知權限。</li>
+            <li><strong>匯出紀錄追蹤</strong>：可用下方「匯出紀錄」保存練習 JSON 檔做為學習歷程。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+        <!-- 題型選擇與學生基本資料 -->
+    <section class="student-exam-bar" aria-label="題型選擇與學生資料">
+      <div class="exam-bar-title">
+        <span>📝 測驗設定與學生資料</span>
+        <span style="font-size:0.86rem; font-weight:600; color:#475569;">（送出後自動評分，並自動產生 PDF 成績單供下載）</span>
+      </div>
+      <div class="exam-bar-grid">
+        <div class="form-field">
+          <label for="quizModeSelect">題型選擇</label>
+          <select id="quizModeSelect">
+            <option value="20" selected>1. 20題全部選擇題（平均配分：每題 5 分）</option>
+            <option value="10">2. 10題快速練習（平均配分：每題 10 分）</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="studentGrade">年級班級 <span style="color:#dc2626;">*</span></label>
+          <input type="text" id="studentGrade" placeholder="例如：五年甲班" />
+        </div>
+        <div class="form-field">
+          <label for="studentName">學生姓名 <span style="color:#dc2626;">*</span></label>
+          <input type="text" id="studentName" placeholder="請輸入姓名" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PDF 列印專用抬頭 -->
+    <div class="pdf-student-header" id="pdfStudentHeader"></div>
+
+    <!-- 控制列 -->
+    <section class="control-bar" aria-label="題庫狀態與操作">
+      <div class="stats-group">
+        <span class="stat-pill">📚 題庫進度：<strong id="seenCountText">0</strong> / 100 題</span>
+        <span class="stat-pill">🎯 本回合：第 <strong id="roundRangeText">1～20</strong> 題</span>
+        <span class="stat-pill" id="roundResetBadge" style="display:none; background:#fef3c7; border-color:#fcd34d; color:#92400e;">✨ 已完成一輪，已重置題池！</span>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="btn-save" id="btnSaveBar">💾 儲存學習紀錄 (JSON)</button>
+        <button type="button" class="btn-pdf js-download-pdf" id="btnPdfBar">📄 下載 PDF 成績單</button>
+        <button type="button" class="btn-secondary" id="btnRefreshQuiz">🔄 重新出題</button>
+      </div>
+    </section>
+
+    <!-- 進度條與題號跳轉 -->
+    <section class="progress-wrap" aria-label="作答進度">
+      <div class="progress-header">
+        <span id="progressText">已完成作答：0 / 20 題</span>
+        <span id="progressPercent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="quick-nav" id="quickNav" aria-label="題目快速跳轉"></div>
+    </section>
+
+    <!-- 成績總覽 -->
+    <section class="result-banner" id="resultBanner" aria-live="polite">
+      <div class="result-grid">
+        <div class="score-circle">
+          <span class="score-num" id="finalScoreNum">0</span>
+          <span class="score-label" id="finalCorrectText">答對 0 題</span>
+        </div>
+        <div class="result-info">
+          <span class="badge-title" id="resultBadge">社群小衛士</span>
+          <h2 id="resultHeadline">很棒的挑戰！</h2>
+          <p id="resultComment">看看四大模組的正確率與每題解析，把安全習慣帶進日常生活吧！</p>
+          <div class="module-stats" id="moduleStats"></div>
+        </div>
+      </div>
+      <div class="result-actions">
+        <label class="toggle-label">
+          <input type="checkbox" id="filterWrongToggle" />
+          <span>只顯示答錯 / 未答的題目（<span id="wrongCountNum">0</span> 題）</span>
+        </label>
+        <div class="btn-group">
+          <button type="button" class="btn-pdf" id="btnDownloadPdf">📄 下載 PDF 成績單</button>
+          <button type="button" class="btn-pdf js-download-pdf" id="btnPdfResult">📄 下載 PDF 成績單</button>
+          <button type="button" class="btn-primary" id="btnRetryNext">
+            🚀 再挑戰一次
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 題目清單 -->
+    <main class="quiz-list" id="quizList"></main>
+
+    <!-- 底部交卷區 -->
+    <section class="submit-footer" id="submitFooter">
+      <div class="submit-hint" id="submitHint">
+        作答完所有題目後，點擊右側按鈕即可自動評分並下載 PDF 成績單、模組分析與完整解析！
+      </div>
+      <button type="button" class="btn-submit-lg" id="btnSubmit">
+        ✅ 提交並查看成績
+      </button>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="page-footer">
+      <div class="footer-note">💡 單檔離線運作、無需外部網路；建議每次練習後與家人討論最有感的一題。</div>
+      <div class="footer-actions">
+        <button type="button" class="footer-btn" id="btnExportJson">📥 匯出學習紀錄 (JSON)</button>
+        <button type="button" class="footer-btn footer-btn-pdf js-download-pdf" id="btnPdfFooter">📄 下載 PDF 成績單</button>
+        <button type="button" class="footer-btn" id="btnResetBottom">🗑️ 重置學習紀錄</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 自訂彈窗 -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">提醒</h3>
+      <p id="modalMessage">訊息內容</p>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /**
+     * =========================================================
+     * 四大模組設定
+     * =========================================================
+     */
+    const MODULES = {
+      1: {
+        key: 1,
+        name: "隱私設定與數位足跡",
+        catClass: "cat-1",
+        animMode: "location",
+        badge: "📍 定位與足跡",
+        caption: "模擬定位光圈擴散與公開貼文留痕"
+      },
+      2: {
+        key: 2,
+        name: "網路霸凌、同儕壓力與情緒應對",
+        catClass: "cat-2",
+        animMode: "notif",
+        badge: "💬 群組與情緒",
+        caption: "模擬連續通知彈窗與存證求助提示"
+      },
+      3: {
+        key: 3,
+        name: "演算法、假帳號與網紅行銷",
+        catClass: "cat-3",
+        animMode: "feed",
+        badge: "✨ 推播與濾鏡",
+        caption: "模擬演算法推薦流與贊助標示辨識"
+      },
+      4: {
+        key: 4,
+        name: "帳號安全、連結風險與螢幕健康",
+        catClass: "cat-4",
+        animMode: "shield",
+        badge: "🔐 防護與作息",
+        caption: "模擬安全盾牌掃描與深夜休息提醒"
+      }
+    };
+
+    /**
+     * =========================================================
+     * 完整 100 題題庫（四大模組各 25 題，完全不重複）
+     * =========================================================
+     */
+    const QUESTION_BANK = [
+      // ---------------- 模組 1：隱私設定與數位足跡 (S01~S25) ----------------
+      { id: "S01", module: 1, tag: "公開與私人帳", q: "國小生在社交平台上設定帳號時，「私人帳號（非公開）」相較於「公開帳號」最大的好處是？", opts: ["完全不會被駭客攻擊", "只有你同意追蹤的人才能看到貼文，能減少陌生人圍觀", "貼文會自動獲得更多愛心", "不用設定密碼也能登入"], ans: 1, exp: "私人帳號能過濾觀看對象，降低陌生人蒐集個資或騷擾的風險；但仍不能保證好友不截圖轉傳。", tip: "先關上大門（設為私人），再決定要讓誰進來！" },
+      { id: "S02", module: 1, tag: "即時定位", q: "在打卡貼文裡開啟「精準即時定位」，最容易帶來什麼風險？", opts: ["手機會自動省電", "陌生人可能推算出你現在所在的位置或常去路線", "照片畫質會變差", "無法加上表情符號"], ans: 1, exp: "即時定位會暴露行蹤規律，尤其結合上下學時間與地點更危險。", tip: "打卡盡量關閉精準定位，或回家後再分享！" },
+      { id: "S03", module: 1, tag: "制服與門牌", q: "你想把剛拍好的自拍上傳到社群，卻發現背景裡有「學校校徽」與「家門牌」。最適合的做法是？", opts: ["直接上傳，反正沒人會注意", "裁切或遮擋校徽與門牌後再決定是否發布", "把亮度調到最亮就好", "加上英文標籤再發"], ans: 1, exp: "校徽、名牌、門牌與路牌都可能洩漏就讀學校與住址，發布前應先檢查背景。", tip: "上傳照片前當小偵探：背景有沒有露出「我是誰、住哪裡」？" },
+      { id: "S04", module: "1", module: 1, tag: "數位足跡", q: "什麼叫做「數位足跡」？", opts: ["在螢幕上留下的手指印", "我們在網路上發文、留言、按讚、搜尋與分享後留下的紀錄", "鍵盤按鍵的磨損痕跡", "Wi-Fi 分享器的燈號"], ans: 1, exp: "數位足跡包含主動發布的內容與被動留下的互動紀錄，往往比想像中更難徹底抹除。", tip: "你在網路上留下的每一句話，都像水泥地上的腳印！" },
+      { id: "S05", module: 1, tag: "他人照片", q: "校外教學時拍到同學不小心跌倒的照片，想發在限時動態當笑話。你應該先？", opts: ["直接發出去，大家一定覺得好笑", "先徵求同學同意，若對方不願意就不要發布", "把名字遮住就可以隨便嘲笑", "傳給陌生網友投票"], ans: 1, exp: "尊重他人肖像權與感受是基本禮貌，未經同意發布可能造成霸凌或尷尬。", tip: "發有別人的照片前，先問一句：「你願意我發嗎？」" },
+      { id: "S06", module: 1, tag: "按讚收回", q: "為什麼說「就算按了收回或刪除，也不代表完全消失」？", opts: ["因為伺服器會當機", "別人可能已經截圖、錄影或備份了該則內容", "因為刪除鍵只會改顏色", "因為螢幕會燒烙"], ans: 1, exp: "社交平台上的內容一旦被他人看到，就可能被截圖留存，因此發文前要三思。", tip: "發出去之前先想：如果被校長或爸媽看到，我OK嗎？" },
+      { id: "S07", module: 1, tag: "生日資訊", q: "在公開個人檔案裡寫出「完整出生年月日＋就讀國小＋居住縣市」，最需要注意？", opts: ["字數太少不好看", "拼湊起來容易被用來猜密碼或進行精準詐騙", "系統會自動送禮物", "沒有任何風險"], ans: 1, exp: "零碎個資組合後會提高身分冒用與釣魚攻擊的成功率。", tip: "個人簡介保持簡潔，別把底牌全亮出來！" },
+      { id: "S08", module: 1, tag: "相簿權限", q: "App 跳出「是否允許存取所有照片」時，若你只想分享某 1 張圖，較安全的做法是？", opts: ["全部允許最省事", "選擇「僅限選取的照片」或依系統提供有限權限", "把整支手機相簿公開", "關閉螢幕再重開"], ans: 1, exp: "限制存取範圍能避免 App 讀取與你本次分享無關的生活照或私密截圖。", tip: "能只選 1 張，就不要把整本相簿交出去！" },
+      { id: "S09", module: 1, tag: "好友名單", q: "為什麼不建議隨便接受「不認識但有 1 位共同好友」的陌生人追蹤？", opts: ["因為共同好友可能也是隨便加的", "代表帳號人數不夠多", "會讓手機變慢", "無法使用濾鏡"], ans: 0, exp: "共同好友不等於熟識，假帳號常透過廣加好友建立信任。", tip: "不認識的人不亂加，好友圈小而安全更自在！" },
+      { id: "S10", module: 1, tag: "EXIF 資訊", q: "有些照片檔案除了畫面外，還可能藏著拍攝時間與地點資訊，這提醒我們？", opts: ["照片不能用彩色", "分享原始檔案前留意平台隱私設定，避免無意暴露行蹤", "只能用黑白相機", "檔名一定要改數字"], ans: 1, exp: "部分影像中繼資料會記錄拍攝資訊，使用具隱私保護的分享方式更安心。", tip: "重要行程照片，等離開現場再分享最安全！" },
+      { id: "S11", module: 1, tag: "留言留痕", q: "在公開貼文底下留下一句氣話，後來想道歉卻發現已經被轉發。這說明？", opts: ["留言沒有任何影響", "公開互動具有擴散性與留痕性，情緒發言容易留下長久傷害", "只有自己看得到留言", "系統會自動幫你道歉"], ans: 1, exp: "留言會跟著貼文與轉發流傳，冷靜表達才能避免後悔。", tip: "生氣時先存草稿，過 10 分鐘再決定要不要按送出！" },
+      { id: "S12", module: 1, tag: "家庭行程", q: "爸爸出差不在家，你想發限時動態寫「今晚家裡只有我跟媽媽」。這安全嗎？", opts: ["很安全，大家會幫我們加油", "不安全，等於向外界透露家裡無人看守的狀態", "只要用小字就沒關係", "發完立刻關機就好"], ans: 1, exp: "透露家人不在家或居住空窗期會增加安全疑慮，避免公開這類資訊。", tip: "家裡的作息與不在家時間，不在公開社群直播！" },
+      { id: "S13", module: 1, tag: "搜尋可見度", q: "檢查帳號隱私時，「是否允許搜尋引擎找到我的個人檔案」通常代表什麼？", opts: ["讓你的公開頁面更容易出現在外部搜尋結果中", "幫你搜尋作業答案", "清除所有歷史紀錄", "鎖定鍵盤"], ans: 0, exp: "開啟搜尋索引會讓公開資訊更容易被外部檢索，兒童帳號通常建議保守設定。", tip: "定期逛逛「隱私與安全」設定，別讓帳號裸奔！" },
+      { id: "S14", module: 1, tag: "考卷與證件", q: "有人在群組曬出自己的健保卡或學生證照片炫耀，最危險的地方是？", opts: ["照片不夠清楚", "證件上的卡號、字號與個資可能被盜用", "會佔用雲端空間", "顏色不好看"], ans: 1, exp: "學生證、健保卡與獎狀常含敏感個資，不應公開拍照上傳。", tip: "證件與卡號絕對不上網曬！" },
+      { id: "S15", module: 1, tag: "分身帳號", q: "小華偷偷辦了一個「秘密小帳」專門罵同學，以為沒人知道。為什麼還是有風險？", opts: ["小帳不會被截圖", "仍可能被熟人認出、外洩或違反校規，且傷害依然真實", "小帳有免責權", "系統會自動幫他改過"], ans: 1, exp: "匿名或小帳不代表沒有後果，言行仍會影響人際關係與信任。", tip: "換個馬甲不代表可以不當人，尊重永遠算數！" },
+      { id: "S16", module: 1, tag: "限動典藏", q: "24 小時會自動消失的限時動態，真的「完全不會留下痕跡」嗎？", opts: ["是的，時間到就宇宙蒸發", "不是，觀看期間仍可被截圖、錄影或被平台保留紀錄", "只有付費會員能截圖", "只會消失在白天"], ans: 1, exp: "限時動態只是縮短公開展示時間，並非绝对保密。", tip: "把「限動」當成「暫時貼在公布欄」，不是秘密日記！" },
+      { id: "S17", module: 1, tag: "標註權限", q: "設定「誰可以標註（Tag）我」時，較穩當的做法是？", opts: ["所有人都可以直接標註", "只允許追蹤者，或開啟「標註前需經我審核」", "把名字改成符號就不用管", "每次都答應"], ans: 1, exp: "開啟標註審核能避免被不明貼文或廣告帳號隨意綁定。", tip: "打開「標註審核」，別讓陌生貼文牽著你的名字跑！" },
+      { id: 18, module: 1, tag: "雲端相簿", q: "共用家庭雲端相簿時，上傳前應該注意什麼？", opts: ["不用看直接全選", "確認是否有不想讓所有親戚看到的私密截圖或草稿", "把檔案全部改名", "只上傳模糊照片"], ans: 1, exp: "自動備份常把隨手截圖也丟進相簿，分享前要篩選。", tip: "按「分享相簿」前，先掃描一遍有沒有誤入的截圖！" },
+      { id: 19, module: 1, tag: "定位歷史", q: "為什麼有些家長會建議關閉手機的「位置記錄」或只在使用地圖時允許？", opts: ["因為地圖會迷路", "減少長期累積行蹤軌跡的隱私風險", "讓螢幕變大", "可以免費通話"], ans: 1, exp: "最小化位置收集能降低資料外洩後的追蹤風險。", tip: "地圖導航時再開定位，平時留給自己多一點空間！" },
+      { id: 20, module: 1, tag: "社團貼文", q: "在公開的興趣社團發文問功課時，哪種做法最保護自己？", opts: ["附上學校班級、座號與真實姓名", "只貼題目與自己的思考步驟，不放個人聯絡方式", "留下家裡電話請大家私訊", "貼出聯絡簿首頁"], ans: 1, exp: "討論學習內容不需要暴露個資，保持界線就能安心交流。", tip: "問問題只要「題目＋想法」，不用附上個資！" },
+      { id: 21, module: 1, tag: "語音背景", q: "錄製語音訊息給朋友時，旁邊剛好有家人報出手機號碼或住址。你該？", opts: ["直接送出", "刪除重錄或裁切掉個資片段後再傳", "調快語速就聽不見", "改傳文字說沒事"], ans: 1, exp: "聲音也會洩漏隱私，傳送前確認背景沒有敏感對話。", tip: "錄音前聽一遍，別讓背景音不小心爆料！" },
+      { id: 22, module: 1, tag: "舊帳清理", q: "幾年前辦的舊帳號不再使用，最妥善的處理方式是？", opts: ["放著不管讓它一直公開", "與家長一起檢查是否停用或刪除，並移除綁定個資", "把密碼改成 123", "賣給網友"], ans: 1, exp: "閒置舊帳號若未妥善管理，容易成為被盜用或冒充的目標。", tip: "定期幫數位抽屜大掃除，不用的帳號記得關好！" },
+      { id: 23, module: 1, tag: "網路名聲", q: "未來升學或參加營隊時，為什麼「正向、有禮貌的數位足跡」很重要？", opts: ["因為老師只看按讚數", "公開的言行會形塑他人對你的信任度與印象", "可以換免學費", "沒有任何關聯"], ans: 1, exp: "數位足跡是個人形象的一部分，友善與負責的紀錄會成為加分。", tip: "把每一次留言當作你的數位名片！" },
+      { id: 24, module: 1, tag: "打卡禮儀", q: "朋友在聚會時說「我今天不想入鏡」，你應該怎麼做？", opts: ["偷拍角落再發", "尊重朋友意願，只拍風景或取得同意後再分享", "在限動酸他很難搞", "硬要拉他入鏡"], ans: 1, exp: "尊重他人的隱私界線，是社群互動中最重要的素養。", tip: "朋友說不要拍，就是最好的安全指令！" },
+      { id: 25, module: 1, tag: "隱私總結", q: "面對「先發再說」與「先想再發」，哪一種習慣最能守住隱私？", opts: ["先發再說，反正刪得掉", "先想再發，確認個資、肖像與影響後再分享", "永遠不跟任何人說話", "只發空白貼文"], ans: 1, exp: "事前預防遠比事後補救容易，先想再發能避免大多數隱私危機。", tip: "三思而後發，你的數位足跡會更安全！" },
+
+      // ---------------- 模組 2：網路霸凌、同儕壓力與情緒應對 (S26~S50) ----------------
+      { id: "S26", module: 2, tag: "群組排擠", q: "班級小群組裡大家故意不回某位同學，還貼嘲笑表情。這屬於哪一種現象？", opts: ["正常的遊戲互動", "關係型網路霸凌／排擠，會對當事人造成傷害", "系統延遲", "班級投票"], ans: 1, exp: "刻意孤立、冷暴力與嘲笑在線上同樣具有殺傷力，屬於網路霸凌。", tip: "不跟風嘲笑，也別讓冷暴力在群組蔓延！" },
+      { id: "S27", module: 2, tag: "轉發醜照", q: "有人傳來同學的搞笑醜照並說「快轉發到各群組」。最負責任的做法是？", opts: ["立刻轉發衝人氣", "停止轉發、不按讚笑，並提醒對方這樣會傷害同學", "幫照片加上更難聽的字", "存起來當把柄"], ans: 1, exp: "旁觀者不轉發能立刻切斷霸凌擴散，必要時可向老師反映。", tip: "當個勇敢的煞車手：醜照到我這裡就停！" },
+      { id: "S28", module: 2, tag: "存證求助", q: "遇到網路騷擾或恐嚇訊息時，為什麼建議「先截圖存證」再封鎖？", opts: ["為了拿去炫耀", "留下客觀證據，方便爸媽、老師或警方協助處理", "讓手機記憶體變滿", "增加對方追蹤數"], ans: 1, exp: "直接刪光可能讓大人難以釐清經過，先存證再封鎖與求助最完整。", tip: "先拍證據、再封鎖、快找大人！" },
+      { id: "S29", module: 2, tag: "炫耀焦慮", q: "滑社群看到同學一直曬新玩具與出國照，覺得自己好差、好難過。這時可以怎麼調適？", opts: ["偷拿家裡的錢去買", "記得社群多是「精選亮點」，把注意力拉回自己的生活與步調", "去留言酸對方", "整天熬夜滑手機比較"], ans: 1, exp: "社群呈現的是挑過的片段，拿別人的亮點跟自己的日常比只會增加焦慮。", tip: "別用別人的精選集，否定你真實的每一天！" },
+      { id: "S30", module: 2, tag: "匿名酸言", q: "收到匿名留言寫「你畫得超爛，別再畫了」。最健康的想法是？", opts: ["從此再也不畫畫", "匿名攻擊不等於事實，可向師長傾訴並保留真正能幫你進步的建議", "創分身回去罵他", "相信全世界都討厭你"], ans: 1, exp: "缺乏建設性的匿名謾罵多半只是發洩，不必全盤接收。", tip: "酸民的話聽聽就好，真正愛你的人會給建設性建議！" },
+      { id: "S31", module: 2, tag: "同儕挑戰", q: "熱門挑戰要求「站在走廊欄杆邊緣拍影片」，同學笑你不夠勇敢。你應該？", opts: ["為了面子照做", "拒絕危險挑戰，安全永遠比按讚重要", "叫弟弟幫你拍", "改在樓梯扶手做"], ans: 1, exp: "危險挑戰可能造成重傷甚至生命危險，拒絕才是真正的勇氣。", tip: "不用為了幾百個讚，拿自己的安全當賭注！" },
+      { id: "S32", module: 2, tag: "被拉進怪群", q: "莫名其妙被拉進充滿髒話或惡搞的陌生群組，第一步該怎麼做？", opts: ["留下來跟大家吵架", "截圖存證後立刻退出並封鎖邀請者，必要時告知家長", "把全班都拉進去", "發送家裡照片"], ans: 1, exp: "遠離有毒環境、保留必要紀錄並尋求大人協助，能避免捲入衝突。", tip: "不屬於你的怪群組，果斷退群找大人！" },
+      { id: "S33", module: 2, tag: "開玩笑界線", q: "你發了讓同學不舒服的玩笑，對方說「我不喜歡」。正確的回應是？", opts: ["「開不起玩笑喔？玻璃心！」", "真誠道歉並刪除或停止，尊重對方的感受", "叫全班一起笑他", "假裝沒看到"], ans: 1, exp: "是不是玩笑由被開玩笑的人感受決定，道歉與修正才是成熟表現。", tip: "只要有人受傷，就不是好玩的玩笑！" },
+      { id: "S34", module: 2, tag: "情緒勒索", q: "網友說：「如果你不幫我投票，我就跟大家說你是壞小孩。」這屬於？", opts: ["公平競賽", "情緒勒索與脅迫，不需要屈服", "禮貌拜託", "班級公約"], ans: 1, exp: "用名聲或威脅逼人配合是操控手法，應拒絕並告訴信任的大人。", tip: "被威脅時別硬扛，說出來就有幫手！" },
+      { id: "S35", module: 2, tag: "旁觀者力量", q: "看到同學在留言區被圍攻，你不敢直接對罵，但可以做什麼安全的幫忙？", opts: ["私下關心同學、陪他找老師，並檢舉惡意留言", "幫圍攻的人按讚", "截圖到其他社團看戲", "裝作不認識他"], ans: 0, exp: "安全地支持受害者、檢舉違規與通報師長，都是很有力量的行動。", tip: "一句「你還好嗎？我陪你找老師」，就能撐起一個人！" },
+      { id: 36, module: 2, tag: "按讚數迷思", q: "為什麼不應該把「貼文有幾個讚」當作自己有沒有價值的標準？", opts: ["因為讚數會隨時間與演算法波動，不能代表真實友誼與能力", "因為按讚要收費", "因為讚數只能到 10", "因為電腦會算錯"], ans: 0, exp: "曝光與按讚受推播機制影響很大，真實生活中的陪伴與努力更重要。", tip: "你的價值不在愛心數裡，而在你的行動與善良裡！" },
+      { id: 37, module: 2, tag: "假裝合群", q: "為了融入某個小圈圈，被迫在群組裡說謊或排擠別人。這會帶來什麼問題？", opts: ["交到真正的好朋友", "傷害他人也消耗自己，建立在排擠上的關係並不穩固", "自動變成模範生", "沒有任何影響"], ans: 1, exp: "靠傷害別人換來的認同很脆弱，守住底線才能交到真心的朋友。", tip: "真正的友誼不需要你踩著別人往上爬！" },
+      { id: 38, module: 2, tag: "睡前焦慮", q: "睡前一直刷社群看到別人的派對影片，導致失眠又生氣。最好的做法是？", opts: ["繼續刷到天亮", "放下手機做伸展或聽輕音樂，設定睡前離線時段", "發長文抱怨所有人", "喝提神飲料"], ans: 1, exp: "睡前比較與藍光會干擾睡眠與情緒，建立離線儀式有助身心恢復。", tip: "睡前 30 分鐘讓大腦關機，明天會更清醒！" },
+      { id: 39, module: 2, tag: "截圖外流", q: "好朋友把私下抱怨別人的對話截圖發到群組，造成大吵。這提醒我們？", opts: ["聊天時要更懂得尊重與界線，不隨意轉傳私訊", "以後完全不跟人聊天", "把群組解散就好", "怪罪網路太快"], ans: 0, exp: "私訊外流會破壞信任，守住保密分寸才能維持健康人際。", tip: "別人的悄悄話，不當群組的頭條新聞！" },
+      { id: 40, module: 2, tag: "被造謠", q: "有人在網路上捏造你作弊的謠言，你最應該怎麼處理？", opts: ["在留言區用髒話反擊", "保存證據並向導師、家長說明，由大人協助釐清與處理", "轉學逃避", "自己也編造對方的謠言"], ans: 1, exp: "情緒化對罵容易讓衝突升溫，交由師長與客觀事實處理更有效。", tip: "遇到謠言不以暴制暴，交給事實與大人！" },
+      { id: 41, module: 2, tag: "比較陷阱", q: "看到網紅「10 歲就賺大錢、環遊世界」的短片，最理性的解讀是？", opts: ["我也一定要立刻休學", "可能是誇大行銷、家庭背景特殊或腳本演出，不必自我否定", "代表學校教育沒用", "一定是假的不用看"], ans: 1, exp: "短影音常放大極端案例或劇本效果，每個人的成長節奏不同。", tip: "別拿別人的劇本，來替自己打分數！" },
+      { id: 42, module: 2, tag: "誤會澄清", q: "因為打字漏了標點符號，同學誤會你在生氣。最適合的做法是？", opts: ["冷戰一個月", "直接清楚說明語氣與原意，必要時用語音或當面溝通", "在限動發黑底白字影射", "退群抗議"], ans: 1, exp: "文字缺少表情與語氣，誤會時坦誠說明最能化解衝突。", tip: "少一點猜測、多一點說明，誤會少一半！" },
+      { id: 43, module: 2, tag: "直播壓力", q: "朋友開直播一直拱你露臉或講別人的八卦，你該？", opts: ["勉強配合免得尷尬", "禮貌拒絕入鏡，也不在直播裡評論他人", "搶走手機亂講話", "躲在鏡頭外偷笑"], ans: 1, exp: "直播具有即時擴散風險，拒絕不當入鏡能保護自己與他人。", tip: "直播鏡頭前不八卦、不勉強露臉！" },
+      { id: 44, module: 2, tag: "求助管道", q: "在校園或網路遇到霸凌卻不知道該找誰，下列哪個對象最合適？", opts: ["匿名酸民", "導師、輔導室老師、爸媽或可信的成年人", "剛認識的網友", "只會起鬨的同學"], ans: 1, exp: "專業師長與家長能提供安全支持與實際介入管道。", tip: "你不是孤單一人，求助是很有力量的行動！" },
+      { id: 45, module: 2, tag: "惡作劇帳號", q: "同學用假帳號在你的貼文底下刷負評又裝沒事。這反映出？", opts: ["很幽默的創意", "缺乏擔當的網路騷擾行為，仍需設立界線與反映", "正常的演算法測試", "值得模仿"], ans: 1, exp: "躲在假帳號背後攻擊他人依然是不當行為，應適度反映。", tip: "敢做不敢當的留言，更不需要放在心上！" },
+      { id: 46, module: 2, tag: "同情疲勞", q: "看到連續的悲傷貼文感到胸悶、想哭，這時可以？", opts: ["強迫自己 24 小時不停看", "暫停滑動、休息並與家人聊聊，保留照顧自己的能量", "去留言責怪大家", "把帳號註銷"], ans: 1, exp: "適度抽離高壓資訊流能保護心理健康，先照顧好自己才能再幫助他人。", tip: "心累了就按暫停，去喝杯水、曬曬太陽！" },
+      { id: 47, module: 2, tag: "競賽嫉妒", q: "比賽輸了看到對手在社群發文慶祝，心裡很酸。最好的做法是？", opts: ["在底下留酸言", "承認自己的失落，轉化為下次練習的動力，或先暫時不看", "叫大家退追蹤", "摔壞平板"], ans: 1, exp: "嫉妒是正常情緒，但行動上保持風度能贏得尊重。", tip: "情緒可以酸，但嘴巴與手指要保持風度！" },
+      { id: 48, module: 2, tag: "群組規範", q: "班級建立聊天群組時，最先應該一起約定什麼？", opts: ["每天一定要發 100 則貼圖", "尊重彼此、不傳私照、不洗版、有衝突找老師", "禁止任何人在晚上睡覺", "只能用英文"], ans: 1, exp: "清楚的群組公約能預防霸凌與誤會，讓數位空間更友善。", tip: "好群組靠好規矩，大家一起守才算數！" },
+      { id: 49, module: 2, tag: "道歉態度", q: "如果真的在網路上說錯話傷了人，下列哪一種道歉最有誠意？", opts: ["「好啦對不起行了吧，你很敏感耶」", "「對不起，我剛才的話不該傷害你，我會刪除並改進」", "只貼一個笑臉貼圖", "裝死不回"], ans: 1, exp: "不推卸責任、清楚承認錯誤並停止傷害，才是真正的道歉。", tip: "真誠道歉不加「但是」，修復關係最快！" },
+      { id: 50, module: 2, tag: "情緒總結", q: "在社交媒體上遇到負面情緒時，最核心的自我保護策略是？", opts: ["把所有氣都出在家人身上", "覺察情緒、存證與設界線、適度離線並尋求支持", "永遠相信匿名留言", "刪除所有朋友"], ans: 1, exp: "結合情緒覺察、證據保存、界線設定與支持系統，能穩健面對網路衝突。", tip: "掌舵的是你，不是螢幕上的情緒浪潮！" },
+
+      // ---------------- 模組 3：演算法、假帳號與網紅行銷 (S51~S75) ----------------
+      { id: "S51", module: 3, tag: "推薦演算法", q: "為什麼你只要看過兩支「貓咪滑板」短影音，接下來首頁就一直出現貓咪影片？", opts: ["因為全世界只剩貓咪影片", "演算法會根據你的觀看時間與互動，推測你可能喜歡並持續推播", "因為手機裡養了真的貓", "網路故障"], ans: 1, exp: "推薦演算法以留住注意力為目標，會放大你停留較久的內容類型。", tip: "首頁看到的不是世界全貌，而是演算法猜你愛看的鏡子！" },
+      { id: "S52", module: 3, tag: "業配標示", q: "網紅影片出現「#ad」「合作」「贊助」或「本集由某品牌支持」，代表什麼？", opts: ["這是完全沒有商業立場的純心得", "這支內容有廠商付費或提供好處合作，評價時要多一分保留", "影片免費看不用流量", "政府認證的教科書"], ans: 1, exp: "商業合作可能影響呈現角度，看到贊助標示應更審慎比較。", tip: "看到「贊助／合作」，先記得有人付了廣告費！" },
+      { id: "S53", module: 3, tag: "機器人帳號", q: "某個帳號頭像模糊、沒有貼文、卻在幾秒內對 50 則貼文留下一模一樣的讚美。這很可能是？", opts: ["超認真的模範生", "假帳號或機器人帳號，用來洗流量或帶風向", "系統管理員分身", "AI 繪圖比賽冠軍"], ans: 1, exp: "自動化帳號常缺乏真實生活軌跡與互動深度，容易製造假熱度。", tip: "看帳號別只看粉絲數，也要看「像不像真人」！" },
+      { id: "S54", module: 3, tag: "濾鏡美顏", q: "為什麼網紅的皮膚看起來像瓷器一樣平滑、腰線也超誇張？", opts: ["天生就沒有毛孔", "常結合燈光、角度、美顏濾鏡與修圖軟體", "相機自動幫人換基因", "螢幕解析度太低"], ans: 1, exp: "美顏與修圖會改變比例與膚質，了解這點能減少外貌焦慮。", tip: "濾鏡是特效，不是現實標準！" },
+      { id: "S55", module: 3, tag: "資訊繭房", q: "如果只看同一種觀點的短影音，久了容易產生什麼問題？", opts: ["變得更客觀全面", "陷入「資訊繭房／同溫層」，聽不到不同聲音與事實", "打字變快", "自動考滿分"], ans: 1, exp: "演算法強化同溫層會讓視野變窄，主動查證與接觸多元來源很重要。", tip: "偶爾跳出推薦頁，去讀課本或不同立場的報導！" },
+      { id: "S56", module: 3, tag: "假開箱", q: "一支開箱影片全程只講優點、避談缺點，且結尾直接放購買連結。你應該？", opts: ["立刻掏錢下單", "把它當作廣告參考，再去查其他真實評價與缺點討論", "認定這產品絕對完美", "檢舉影片"], ans: 1, exp: "單一開箱可能受限於合作條件，多方比較才能避免踩雷。", tip: "好東西也會有小缺點，只誇不嫌的開箱要打折看！" },
+      { id: "S57", module: 3, tag: "假藍勾勾", q: "看到某個帳號有類似驗證標誌，但點進去卻是拼錯字的品牌名稱。這提醒我們？", opts: ["標誌顏色最重要", "要點進個人檔案核對帳號名稱、簡介與官方連結，不能只看圖示", "一定是官方分身", "可以放心給密碼"], ans: 1, exp: "不同平台的驗證規則不同，也可能有仿冒帳號，核對細節最安全。", tip: "點進主頁看清楚，別被一個小勾勾騙了！" },
+      { id: "S58", module: 3, tag: "腳本演出", q: "短影音裡「路人剛好撿到錢包還給失主、背景音樂超戲劇化」，最可能是？", opts: ["真實新聞報導", "有腳本與排練的創作短片，不一定代表真實發生的事件", "法院監視器畫面", "科學紀錄片"], ans: 1, exp: "許多社群短劇為了效果會安排劇情與演員，不能直接當成統計或新聞。", tip: "劇情越像電影，越可能是演出腳本！" },
+      { id: 59, module: 3, tag: "互動誘餌", q: "貼文寫「留言 1 才知道真相，留言 2 會倒楣」，這是在利用什麼？", opts: ["提升演算法互動率的釣魚話術", "加密技術", "學校點名系統", "省電模式"], ans: 0, exp: "留言數會被演算法視為熱門訊號，誘導留言常是為了衝觸及。", tip: "別為了湊熱鬧隨便在怪貼文底下留個資或號碼！" },
+      { id: 60, module: 3, tag: "買粉灌水", q: "一個帳號有 10 萬追蹤者，但每則貼文只有 3 個讚與 0 則留言。這可能暗示？", opts: ["粉絲都在睡覺", "可能存在灌水、買粉或僵屍帳號，影響力不如表面高", "系統隱藏了所有愛心", "帳號剛被封鎖"], ans: 1, exp: "追蹤數與互動率嚴重不成比例，是判斷帳號真實度的線索之一。", tip: "看網紅不只看數字，也看互動是不是真的有溫度！" },
+      { id: 61, module: 3, tag: "點擊誘餌", q: "什麼是「點擊誘餌（Clickbait）」？", opts: ["釣魚用的假魚餌", "用誇大、懸疑或製造恐慌的標題騙人點進去的手法", "防毒軟體名稱", "鍵盤快捷鍵"], ans: 1, exp: "點擊誘餌常讓內容與標題落差很大，目的是賺取廣告曝光。", tip: "越吊胃口的標題，內容往往越空洞！" },
+      { id: 62, module: 3, tag: "置入行銷", q: "卡通角色在影片裡喝某牌飲料並說「超好喝」，這屬於？", opts: ["自然法則", "品牌置入或行銷推廣，不一定代表營養師建議", "免費健康檢查", "義務教育"], ans: 1, exp: "行銷常結合喜愛的角色降低戒心，飲食仍應看成分與均衡。", tip: "喜歡的角色喝的飲料，不一定適合天天喝！" },
+      { id: 63, module: 3, tag: "假冒名人", q: "有帳號用知名科學家的名字開直播教投資，卻沒有官方粉專連結。你該？", opts: ["立刻跟單", "高度懷疑是假冒帳號，向官方管道查證並遠離投資招攬", "幫他刷禮物證明清白", "轉發給同學"], ans: 1, exp: "冒充名人進行財務推薦是高風險詐騙手法。", tip: "名人不會隨便在陌生直播帶你賺快錢！" },
+      { id: 64, module: 3, tag: "剪輯節奏", q: "為什麼短影音常常每 2 秒就換畫面、配快節奏音樂？", opts: ["讓眼睛運動", "抓住大腦注意力、降低滑走的念頭，讓人不知不覺看很久", "節省網路流量", "防止螢幕過熱"], ans: 1, exp: "高刺激剪輯會影響專注力與時間感，容易讓人越滑越停不下來。", tip: "發現自己停不下來時，就是該抬頭休息的訊號！" },
+      { id: 65, module: 3, tag: "負面推播", q: "為什麼吵架或爭議貼文常常比平和的科普文更容易出現在首頁？", opts: ["因為爭議更容易引發留言與轉傳，演算法會誤以為很受歡迎", "因為電腦喜歡吵架", "科普文不能上網", "法規禁止推播科普"], ans: 0, exp: "演算法主要追蹤互動量，情緒衝突常被放大，不等於更有價值。", tip: "越吵越紅的貼文，越需要冷靜查證！" },
+      { id: 66, module: 3, tag: "改名洗白", q: "某個常發假消息的粉專突然改名、換頭像並重新發文。這提醒我們？", opts: ["它變成全新可信媒體了", "改名不能洗掉過去紀錄，仍需檢視內容來源與證據", "平台會自動保證真假", "可以放心轉發"], ans: 1, exp: "部分帳號會透過更名規避負面印象，查核時要看實際證據。", tip: "換了新名字，不代表換了誠信！" },
+      { id: 67, module: 3, tag: "真實生活對比", q: "旅遊網紅拍出「完全沒人、海天一線」的照片，但實際現場可能？", opts: ["永遠沒人", "可能是清晨偷拍、修圖去人或只挑 1 秒空檔拍的", "海灘被包場了", "相機有隱形功能"], ans: 1, exp: "攝影技巧與後製能營造理想畫面，出發前看真實遊記更有幫助。", tip: "美照當靈感，真實評價當參考！" },
+      { id: 68, module: 3, tag: "假 giveaway", q: "限動出現「轉發這篇就抽 10 台手機」，但主辦帳號只有 3 天歷史。最合理的判斷是？", opts: ["中獎機率超高", "高度可疑，可能是騙追蹤數、蒐集個資或釣魚的假抽獎", "手機廠商內部測試", "一定會寄出"], ans: 1, exp: "假抽獎常利用高價獎品吸引轉發與個資填寫。", tip: "獎品越誇張、帳號越新，越可能是假的！" },
+      { id: 69, module: 3, tag: "反向訓練", q: "如果你想讓首頁少出現某類讓你焦慮的影片，可以怎麼做？", opts: ["一直點進去留言罵它", "按下「不感興趣／隱藏」並減少停留觀看，讓演算法調整", "把手機丟進水裡", "重買一支手機"], ans: 1, exp: "點進去互動反而會被當成感興趣；明確按不感興趣與跳過更有效。", tip: "不想看的別點進去罵，直接按「不感興趣」！" },
+      { id: 70, module: 3, tag: "團購話術", q: "直播主一直喊「只剩最後 3 組！再不搶就沒了！」但十分鐘後還在喊。這是？", opts: ["真實庫存同步", "製造稀缺感的銷售話術，目的是催促衝動購買", "系統顯示錯誤", "免費贈送"], ans: 1, exp: "限時限量話術常被重複使用，購物前應先冷靜比價。", tip: "聽見「最後 3 組」，先在心裡數到 10 再決定！" },
+      { id: 71, module: 3, tag: "AI 網紅", q: "看到一位外型完美的虛擬網紅介紹商品，我們應該記得什麼？", opts: ["她是真實人類", "她是數位角色／AI 產出，背後仍有團隊與商業目的", "不能看她的影片", "她會自動寄禮物"], ans: 1, exp: "虛擬網紅也是行銷載體之一，辨識商業意圖與查證同樣重要。", tip: "虛擬角色再可愛，背後的商業邏輯也要看懂！" },
+      { id: 72, module: 3, tag: "引用來源", q: "看到知識型影片引用數據卻沒說出處，最好的做法是？", opts: ["直接背下來當考題答案", "存疑並去查官方統計或課本，確認數字是否正確", "幫影片刷 100 次", "認定所有知識型影片都錯"], ans: 1, exp: "知識型內容也會有誤植或簡化，核對來源才是真功夫。", tip: "有出處的數字才敢放進筆記裡！" },
+      { id: 73, module: 3, tag: "雙重標準", q: "為什麼同一個平台在不同國家或不同帳號，看到的熱門內容可能完全不同？", opts: ["因為語言、法規、文化與個人歷史互動不同", "因為地球是平的", "伺服器只服務特定城市", "字體不同"], ans: 0, exp: "推薦系統會結合地區、語言與個人行為調整內容。", tip: "「熱門榜」不是全人類的共識，只是當下的推播結果！" },
+      { id: 74, module: 3, tag: "贊助揭露", q: "如果網紅忘了標示合作卻整集狂推某款產品，這提醒我們？", opts: ["沒標示就一定最客觀", "即使沒有明顯標籤，也要用多方評價檢驗推銷內容", "只能看這一位網紅", "不用思考"], ans: 1, exp: "行銷手法有時較隱晦，培養獨立比價與查證習慣最重要。", tip: "不靠標籤當唯一裁判，多看幾份評價最穩！" },
+      { id: 75, module: 3, tag: "演算法總結", q: "面對演算法推薦的社交媒體，最聰明的使用心態是？", opts: ["完全被動滑到底", "理解推播機制、主動篩選來源，並保留線下閱讀與體驗", "只看最誇張的標題", "把所有廣告都買下來"], ans: 1, exp: "懂演算法就不會被牽著走，能把社群當成工具而非主宰。", tip: "你才是看內容的人，別讓演算法替你決定世界！" },
+
+      // ---------------- 模組 4：帳號安全、連結風險與螢幕健康 (S76~S100) ----------------
+      { id: "S76", module: 4, tag: "雙重驗證", q: "開啟社交帳號的「雙重驗證」後，在陌生電腦登入時通常還需要什麼？", opts: ["只要輸入暱稱", "除了密碼外，還需要手機驗證碼或認證 App 確認", "拍一張自拍給陌生人", "不用任何確認"], ans: 1, exp: "雙重驗證多了一道身分確認，能有效阻擋多數帳號盜用。", tip: "密碼＋驗證碼，雙重防護更安心！" },
+      { id: "S77", module: 4, tag: "釣魚連結", q: "收到私訊「你的帳號即將被停權，請點此連結重新驗證」，最安全的做法是？", opts: ["立刻點連結輸入密碼", "不點私訊連結，改由官方 App 通知中心或設定頁確認", "把密碼傳給對方幫忙解鎖", "轉發給同學問看看"], ans: 1, exp: "假停權通知是常見釣魚手法，直接走官方 App 內建管道最可靠。", tip: "帳號有問題看 App 內建通知，不點私訊連結！" },
+      { id: "S78", module: 4, tag: "外掛風險", q: "有人推薦「免費下載免廣告又可偷看別人限動的破解版 App」，最大的風險是？", opts: ["讓手機變漂亮", "可能夾帶木馬盜帳、洩漏個資或違反服務條款被封號", "自動增加容量", "免費送點數"], ans: 1, exp: "非官方破解版常藏有惡意程式，會把帳號與裝置暴露在危險中。", tip: "破解版＝高風險陷阱，官方商店才安全！" },
+      { id: "S79", module: 4, tag: "假抽獎頁", q: "點開抽獎連結後跳出「登入帳號才能領獎」，但網址跟平常不一樣。你應該？", opts: ["切換另一個帳號登入", "立刻關閉分頁，不輸入任何帳號密碼", "填寫假密碼測試", "截圖存檔後繼續"], ans: 1, exp: "異常網域要求登入就是典型釣魚頁，果斷離開最安全。", tip: "網址不對就關掉，絕不賭運氣！" },
+      { id: "S80", module: 4, tag: "睡眠平衡", q: "國小中高年級學生每天睡前滑社交媒體超過 1 小時，最常見的影響是？", opts: ["視力變好", "入睡困難、隔天精神不濟與上課難專心", "身高立刻長高", "不用寫功課"], ans: 1, exp: "藍光與刺激內容會延後褪黑激素分泌，影響睡眠品質與學習表現。", tip: "睡前讓手機充電去別的地方，讓你的床只留給睡覺！" },
+      { id: "S81", module: 4, tag: "密碼管理", q: "下列哪一種做法最能兼顧安全與好記？", opts: ["全站都用 123456", "使用長密碼或密碼管理工具，並為重要帳號設定不同密碼", "把密碼寫在聯絡簿封面", "用自己的身分證字號"], ans: 1, exp: "獨立且夠強的密碼能降低連鎖盜帳風險，切勿公開寫在隨身物品上。", tip: "重要帳號分開設密碼，安全感大升級！" },
+      { id: "S82", module: 4, tag: "通知疲勞", q: "整天跳出數十則社交通知害你寫功課一直分心，最實用的調整是？", opts: ["邊寫功課邊回每一則", "開啟「專注模式／勿擾時段」，功課與休息時間分開", "把功課撕掉", "買第二支手機"], ans: 1, exp: "分段專注能提升學習效率，也減少被通知牽著走的焦慮。", tip: "寫功課時開「專注模式」，效率翻倍又不累！" },
+      { id: "S83", module: 4, tag: "可疑附件", q: "聊天室收到陌生人傳來的「免費桌布包.apk／.exe」，正確做法是？", opts: ["直接安裝看看", "不要下載安裝，可能植入惡意程式", "改副檔名後執行", "傳給家人安裝"], ans: 1, exp: "不明可執行檔或安裝檔具有高度資安風險，切勿隨意開啟。", tip: "陌生安裝檔一律不碰，守住裝置安全！" },
+      { id: "S84", module: 4, tag: "登入警示", q: "信箱收到「您的帳號剛剛在陌生城市登入」，第一步應該？", opts: ["假裝沒看到", "透過官方管道確認是否為本人，若不是立刻改密碼、登出其他裝置並通知家長", "回覆信件問對方是誰", "把信箱刪除"], ans: 1, exp: "及早發現異常登入並強制登出其他工作階段，能阻止進一步損害。", tip: "看到陌生登入警示，快改密碼＋踢除其他裝置！" },
+      { id: "S85", module: 4, tag: "護眼休息", q: "長時間使用平板看動態時，下列哪種休息方式最健康？", opts: ["只眨眼一次繼續看", "起身離開螢幕，看遠方 20 秒以上並活動身體", "把螢幕調到最暗硬撐", "躺著側看"], ans: 1, exp: "看遠方與起身活動能舒緩睫狀肌緊繃，也能順便打破久坐。", tip: "每 30 分鐘站起來動一動、看遠方！" },
+      { id: "S86", module: 4, tag: "假客服連結", q: "搜尋引擎上看到「某平台客服」的贊助連結，點進去要填驗證碼。你該？", opts: ["立刻填寫", "停下來核對官方網址，必要時請爸媽協助查證", "用同學的手機填", "全部填 0"], ans: 1, exp: "付費廣告也可能出現假冒客服頁，驗證碼絕不能隨意輸入。", tip: "找客服認準官方入口，驗證碼不亂填！" },
+      { id: 87, module: 4, tag: "防毒更新", q: "為什麼作業系統與防毒軟體會定期跳出「安全更新」？", opts: ["為了讓介面變複雜", "修補已知的安全漏洞，降低被惡意連結或程式攻擊的機會", "佔用硬碟空間", "刪除照片"], ans: 1, exp: "及時更新能堵住已知漏洞，是基礎且重要的防護措施。", tip: "安全更新別一直按「稍後」，有空就裝起來！" },
+      { id: 88, module: 4, tag: "公共充電", q: "在車站看到不明 USB 充電孔，想順便幫手機充電又傳輸資料。最安全的做法是？", opts: ["直接插上", "使用自備行動電源或充電頭，避免不明資料傳輸風險", "借陌生人的線", "把密碼寫在螢幕上"], ans: 1, exp: "自備電源與線材能降低裝置在公共場所受干擾的風險。", tip: "出門帶自己的行動電源，既省電又安心！" },
+      { id: 89, module: 4, tag: "帳號綁定", q: "用「第三方帳號快速登入」新網站時，最應該留意什麼？", opts: ["按鈕顏色", "它要求存取哪些權限，以及該網站是否可信", "是不是能免打字", "有沒有音樂"], ans: 1, exp: "第三方登入很方便，但仍要確認網站可信度與授權範圍。", tip: "快速登入前看一眼權限，不隨便授權！" },
+      { id: 90, module: 4, tag: "假優惠彈窗", q: "看影片時突然跳出「恭喜你是第 100 萬名訪客，按確定領 iPhone」且關不掉。你該？", opts: ["一直按確定直到出現獎品", "直接關閉該分頁或瀏覽器視窗，不要相信彈窗抽獎", "輸入住址領取", "打電話問客服"], ans: 1, exp: "這類彈窗多為廣告詐騙或導流陷阱，直接關閉即可。", tip: "關不掉的誇張彈窗，直接關視窗就對了！" },
+      { id: 91, module: 4, tag: "螢幕時間預算", q: "制定「週末社交媒體使用預算」時，最容易成功的做法是？", opts: ["訂出不可能做到的 0 分鐘", "和爸媽一起訂出具體時段與總量，並留出運動、閱讀與玩耍時間", "完全不設限", "偷偷半夜補回來"], ans: 1, exp: "合理、可執行且有共識的規則，比嚴苛卻做不到的禁令更容易持久。", tip: "好規範是「大家一起算得出來、做得到」的！" },
+      { id: 92, module: 4, tag: "誤點連結", q: "如果不小心點到可疑連結，但還沒輸入帳密，第一步可以怎麼做？", opts: ["慌張地把所有密碼重打一遍", "立刻關閉分頁，並請爸媽或老師協助檢查裝置與安全設定", "轉發給朋友測試", "把手機丟掉"], ans: 1, exp: "尚未輸入帳密時先冷靜關頁並通報大人，能及早確認是否有下載或異常。", tip: "誤點別慌張，先關頁、不填資料、找大人！" },
+      { id: 93, module: 4, tag: "備份習慣", q: "為什麼重要照片與學習檔案應該有備份概念？", opts: ["避免帳號被鎖、裝置遺失或損壞時心血全毀", "讓檔案變大", "只能存一份", "不用看內容"], ans: 0, exp: "科技設備可能故障或遺失，適當備份能降低資料滅失的痛苦。", tip: "重要的作品與回憶，記得留一份安全備份！" },
+      { id: 94, module: 4, tag: "假驗證碼來電", q: "接到自動語音或陌生訊息說「請念出剛才收到的驗證碼以取消訂閱」。你該？", opts: ["照唸出來", "立刻掛斷或忽略，正規取消訂閱不會要你唸登入驗證碼", "請對方再發一次", "用簡訊回傳信用卡號"], ans: 1, exp: "驗證碼常用於接管帳號，切勿對外透露。", tip: "有人要你唸驗證碼，直接掛斷！" },
+      { id: 95, module: 4, tag: "專注與成就", q: "當你發現自己「本來只想查 5 分鐘資料，結果滑了 1 小時短影音」，最棒的反思是？", opts: ["我這個人沒救了", "下次先設鬧鐘，或把查資料的瀏覽器與娛樂 App 分開使用", "以後再也不查資料", "怪罪老師出作業"], ans: 1, exp: "把分心歸因於「環境與工具設計」而非自我否定，更容易改出好方法。", tip: "用鬧鐘當提醒，查資料不被短影音拐走！" },
+      { id: 96, module: 4, tag: "兒童帳號規範", q: "許多社交平台都有年齡分級與家長監護功能，設立這些機制的用意是？", opts: ["故意刁難小學生", "依照年齡提供較合適的隱私保護、內容過濾與時間控管", "讓網路變慢", "強迫付費"], ans: 1, exp: "分級與監護能替尚未成熟的判斷力多加一層安全網。", tip: "遵守年齡分級與監護設定，是在保護自己！" },
+      { id: 97, module: 4, tag: "安全檢查表", q: "下列哪一組是每個月一次的「帳號安全健檢」好習慣？", opts: ["看有沒有新濾鏡、改暱稱、買貼紙", "檢查登入紀錄、清理可疑授權、確認雙重驗證與更新密碼", "把所有好友刪光", "關閉所有鬧鐘"], ans: 1, exp: "定期檢視登入紀錄與授權 App，能及早發現異常。", tip: "每月一次帳號健檢，資安病毒退散！" },
+      { id: 98, module: 4, tag: "假冒朋友借帳", q: "同學傳訊說「我帳號被鎖了，借你帳號發個文」，最安全的做法是？", opts: ["直接借他", "婉拒並提醒他走官方申訴，避免自己的帳號被拿去詐騙或違規", "把密碼改簡單再借", "幫他辦一個假帳號"], ans: 1, exp: "借出帳號會讓你承擔對方發送內容的責任與被盜風險。", tip: "帳號像牙刷，不外借最衛生也最安全！" },
+      { id: 99, module: 4, tag: "運動與社交", q: "除了線上互動，為什麼保留「面對面玩耍與運動」對社交能力很重要？", opts: ["線上沒有表情符號", "真實互動能練習語氣、眼神、肢體界線與團隊合作，也能釋放壓力", "運動不用花力氣", "線上不能打字"], ans: 1, exp: "螢幕無法完全取代真實的人際練習與身體健康。", tip: "螢幕外有真實的風、陽光與笑聲，別忘了走出去！" },
+      { id: 100, module: 4, tag: "素養總結", q: "恭喜完成 100 題！使用社交媒體時，最成熟、健康的態度是什麼？", opts: ["盲目追逐流量與按讚，忽略隱私與睡眠", "把社群當作安全交流與學習的窗口，守住隱私、查核真假、懂得求助與平衡作息", "完全不與任何人往來", "看到連結就先點再說"], ans: 1, exp: "兼具安全界線、媒體識讀、同理心與作息平衡，就是最棒的數位小公民！", tip: "📱 恭喜通關 100 題！你已經是超強的社交安全小達人囉！" }
+    ];
+
+    /**
+     * =========================================================
+     * 溫和音效合成器（Web Audio API，預設靜音可切換）
+     * =========================================================
+     */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = false;
+
+      function getCtx() {
+        if (!enabled) return null;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return null;
+          if (!ctx) ctx = new AudioCtx();
+          if (ctx.state === "suspended") ctx.resume();
+          return ctx;
+        } catch (e) { return null; }
+      }
+
+      function tone(freq, dur, type = "sine", delay = 0, vol = 0.06) {
+        const c = getCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+
+      return {
+        isEnabled: () => enabled,
+        toggle: () => { enabled = !enabled; return enabled; },
+        select: () => tone(520, 0.06, "sine", 0, 0.04),
+        complete: (score) => {
+          if (score >= 80) {
+            tone(523.25, 0.14, "triangle", 0, 0.06);
+            tone(659.25, 0.14, "triangle", 0.12, 0.06);
+            tone(783.99, 0.24, "triangle", 0.24, 0.07);
+          } else {
+            tone(440, 0.14, "sine", 0, 0.05);
+            tone(392, 0.2, "sine", 0.14, 0.05);
+          }
+        }
+      };
+    })();
+
+    /**
+     * =========================================================
+     * SVG 情境插畫產生器
+     * =========================================================
+     */
+    function buildScenarioSVG(q) {
+      const mod = MODULES[q.module];
+      const palette = { 1: "#0284c7", 2: "#e11d48", 3: "#7c3aed", 4: "#0d9488" };
+      const accent = palette[q.module] || "#4f46e5";
+      const iconMap = { 1: "📍", 2: "💬", 3: "✨", 4: "🔐" };
+      const safeTag = escapeSvgText(q.tag);
+      const safeBadge = escapeSvgText(mod.badge);
+
+      return `
+        <svg viewBox="0 0 320 160" role="img" aria-label="${safeTag}情境圖">
+          <defs>
+            <linearGradient id="g-${q.id}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="#1e293b"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="160" rx="10" fill="url(#g-${q.id})"/>
+          <rect x="16" y="14" width="288" height="132" rx="10" fill="#0b1220" stroke="${accent}" stroke-width="2"/>
+          <circle cx="34" cy="30" r="5" fill="#f43f5e"/>
+          <circle cx="50" cy="30" r="5" fill="#f59e0b"/>
+          <circle cx="66" cy="30" r="5" fill="#10b981"/>
+          <rect x="86" y="22" width="198" height="16" rx="8" fill="#1e293b"/>
+          <text x="185" y="34" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="monospace">${safeBadge}</text>
+          <circle cx="72" cy="92" r="28" fill="${accent}" fill-opacity="0.22" stroke="${accent}" stroke-width="2"/>
+          <text x="72" y="101" text-anchor="middle" font-size="26">${iconMap[q.module]}</text>
+          <rect x="114" y="60" width="174" height="64" rx="10" fill="#1e293b" stroke="#334155"/>
+          <text x="126" y="84" fill="#f8fafc" font-size="15" font-weight="bold">${safeTag}</text>
+          <rect x="126" y="95" width="132" height="8" rx="4" fill="#475569"/>
+          <rect x="126" y="109" width="88" height="8" rx="4" fill="${accent}" fill-opacity="0.75"/>
+        </svg>
+      `;
+    }
+
+    function escapeSvgText(s) {
+      return String(s).replace(/[<>&"]/g, c => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", "\"": "&quot;" }[c]));
+    }
+
+    /**
+     * =========================================================
+     * 互動式 Canvas 情境短片播放器（含進度條與字幕提示）
+     * =========================================================
+     */
+    const FilmPlayer = (() => {
+      const DURATION = 6.0; // 每段短片循環 6 秒
+      const films = new Map();
+
+      function draw(f) {
+        const ctx = f.canvas.getContext("2d");
+        if (!ctx) return;
+        const w = f.canvas.width;
+        const h = f.canvas.height;
+        const t = f.t % DURATION;
+        const pct = (t / DURATION) * 100;
+
+        if (f.scrubberEl) f.scrubberEl.style.width = `${pct}%`;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = "#020617";
+        ctx.fillRect(0, 0, w, h);
+
+        if (f.mode === "location") {
+          // 定位光圈擴散動畫
+          const cx = 68, cy = 62;
+          for (let i = 0; i < 3; i++) {
+            const r = ((t * 28 + i * 18) % 52) + 8;
+            const alpha = Math.max(0, 1 - (r - 8) / 52);
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha * 0.85})`;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath();
+          ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = "#e0f2fe";
+          ctx.font = "bold 14px sans-serif";
+          ctx.fillText("📍 即時定位擴散模擬", 136, 46);
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "13px sans-serif";
+          ctx.fillText("字幕：公開打卡會暴露行蹤，先關定位再分享！", 136, 76);
+        } else if (f.mode === "notif") {
+          // 連續通知彈窗與存證提示
+          const count = Math.min(3, Math.floor(t / 1.4) + 1);
+          for (let i = 0; i < count; i++) {
+            const y = 16 + i * 32;
+            ctx.fillStyle = i === 2 ? "rgba(244,63,94,0.25)" : "#1e293b";
+            ctx.fillRect(16, y, w - 32, 26);
+            ctx.fillStyle = i === 2 ? "#fda4af" : "#e2e8f0";
+            ctx.font = "bold 12px sans-serif";
+            const msg = i === 0 ? "💬 群組：快轉發那張醜照！" : (i === 1 ? "💬 匿名：你怎麼不回？" : "🛡 建議：先截圖存證 → 找大人");
+            ctx.fillText(msg, 24, y + 17);
+          }
+        } else if (f.mode === "feed") {
+          // 演算法推薦流與贊助標示
+          const shift = (t * 24) % 44;
+          ctx.fillStyle = "#1e293b";
+          ctx.fillRect(16, 20 - shift * 0.2, w - 32, 34);
+          ctx.fillStyle = "#c4b5fd";
+          ctx.font = "bold 13px sans-serif";
+          ctx.fillText("✨ 演算法推播：同款濾鏡／#贊助合作", 24, 42 - shift * 0.2);
+
+          ctx.fillStyle = "#0f172a";
+          ctx.strokeStyle = "#a78bfa";
+          ctx.lineWidth = 1.5;
+          ctx.fillRect(16, 66, w - 32, 42);
+          ctx.strokeRect(16, 66, w - 32, 42);
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "13px sans-serif";
+          ctx.fillText("字幕：熱門與美顏不等於真實，查證後再信！", 24, 92);
+        } else {
+          // 盾牌掃描與作息提醒
+          const pulse = 0.55 + 0.45 * Math.sin(t * 5);
+          ctx.fillStyle = `rgba(13, 148, 136, ${0.18 + pulse * 0.22})`;
+          ctx.fillRect(16, 20, w - 32, h - 36);
+          ctx.strokeStyle = "#2dd4bf";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(16, 20, w - 32, h - 36);
+
+          ctx.fillStyle = "#99f6e4";
+          ctx.font = "bold 15px sans-serif";
+          ctx.fillText("🔐 雙重驗證 ＋ 睡眠護眼提醒", 28, 54);
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "13px sans-serif";
+          ctx.fillText("字幕：不點可疑連結、不裝破解版，睡前離線！", 28, 86);
+        }
+      }
+
+      function tick(qid) {
+        const f = films.get(qid);
+        if (!f || !f.playing) return;
+        f.t += 0.033;
+        draw(f);
+        f.rafId = requestAnimationFrame(() => tick(qid));
+      }
+
+      function register(qid, canvas, scrubberEl, mode) {
+        stop(qid);
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.max(280, Math.floor(rect.width || 390));
+        canvas.height = 124;
+        const f = { canvas, scrubberEl, mode, playing: true, t: Math.random() * 4, rafId: null };
+        films.set(qid, f);
+        draw(f);
+        f.rafId = requestAnimationFrame(() => tick(qid));
+      }
+
+      function toggle(qid, btnEl) {
+        const f = films.get(qid);
+        if (!f) return;
+        f.playing = !f.playing;
+        if (btnEl) {
+          btnEl.textContent = f.playing ? "⏸ 暫停" : "▶ 播放";
+          btnEl.classList.toggle("active", f.playing);
+        }
+        if (f.playing) f.rafId = requestAnimationFrame(() => tick(qid));
+        else if (f.rafId) cancelAnimationFrame(f.rafId);
+      }
+
+      function replay(qid, playBtnEl) {
+        const f = films.get(qid);
+        if (!f) return;
+        f.t = 0;
+        f.playing = true;
+        if (playBtnEl) {
+          playBtnEl.textContent = "⏸ 暫停";
+          playBtnEl.classList.add("active");
+        }
+        draw(f);
+        if (f.rafId) cancelAnimationFrame(f.rafId);
+        f.rafId = requestAnimationFrame(() => tick(qid));
+      }
+
+      function seek(qid, ratio) {
+        const f = films.get(qid);
+        if (!f) return;
+        f.t = Math.max(0, Math.min(1, ratio)) * DURATION;
+        draw(f);
+      }
+
+      function stop(qid) {
+        const f = films.get(qid);
+        if (f && f.rafId) cancelAnimationFrame(f.rafId);
+        films.delete(qid);
+      }
+
+      function stopAll() {
+        Array.from(films.keys()).forEach(stop);
+      }
+
+      return { register, toggle, replay, seek, stopAll };
+    })();
+
+    /**
+     * =========================================================
+     * 狀態與本地儲存管理
+     * =========================================================
+     */
+    const STORAGE_KEY_SEEN = "kids_social_media_seen_v1";
+    const STORAGE_KEY_LAST = "kids_social_media_last_v1";
+    const STORAGE_KEY_HISTORY = "kids_social_media_history_v1";
+    let QUESTIONS_PER_ROUND = 20;
+    const OPTION_LETTERS = ["A", "B", "C", "D"];
+
+    let currentQuestions = [];
+    let userAnswers = {};
+    let isSubmitted = false;
+
+    const elQuizList = document.getElementById("quizList");
+    const elSeenCount = document.getElementById("seenCountText");
+    const elRoundResetBadge = document.getElementById("roundResetBadge");
+    const elProgressText = document.getElementById("progressText");
+    const elProgressPercent = document.getElementById("progressPercent");
+    const elProgressFill = document.getElementById("progressFill");
+    const elQuickNav = document.getElementById("quickNav");
+    const elResultBanner = document.getElementById("resultBanner");
+    const elFinalScoreNum = document.getElementById("finalScoreNum");
+    const elFinalCorrectText = document.getElementById("finalCorrectText");
+    const elResultBadge = document.getElementById("resultBadge");
+    const elResultHeadline = document.getElementById("resultHeadline");
+    const elResultComment = document.getElementById("resultComment");
+    const elModuleStats = document.getElementById("moduleStats");
+    const elWrongCountNum = document.getElementById("wrongCountNum");
+    const elFilterWrongToggle = document.getElementById("filterWrongToggle");
+    const elSubmitFooter = document.getElementById("submitFooter");
+    const elSubmitHint = document.getElementById("submitHint");
+    const elToast = document.getElementById("toast");
+
+    const elModalOverlay = document.getElementById("modalOverlay");
+    const elModalTitle = document.getElementById("modalTitle");
+    const elModalMessage = document.getElementById("modalMessage");
+    const elModalActions = document.getElementById("modalActions");
+
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function readStorageArray(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) { return []; }
+    }
+
+    function writeStorageArray(key, arr) {
+      try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      elToast.textContent = msg;
+      elToast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => elToast.classList.remove("show"), 2200);
+    }
+
+    function openModal({ title, message, buttons }) {
+      elModalTitle.textContent = title;
+      elModalMessage.textContent = message;
+      elModalActions.innerHTML = "";
+      buttons.forEach(btn => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = btn.className || "btn-secondary";
+        b.textContent = btn.text;
+        b.addEventListener("click", () => {
+          closeModal();
+          if (typeof btn.onClick === "function") btn.onClick();
+        });
+        elModalActions.appendChild(b);
+      });
+      elModalOverlay.classList.add("show");
+    }
+
+    function closeModal() { elModalOverlay.classList.remove("show"); }
+    elModalOverlay.addEventListener("click", e => { if (e.target === elModalOverlay) closeModal(); });
+
+    function drawNewRound() {
+      FilmPlayer.stopAll();
+      let seenIds = readStorageArray(STORAGE_KEY_SEEN);
+      const lastIds = readStorageArray(STORAGE_KEY_LAST);
+      let didResetPool = false;
+
+      let unseen = QUESTION_BANK.filter(q => !seenIds.includes(q.id));
+      if (unseen.length === 0) {
+        seenIds = [];
+        didResetPool = true;
+        unseen = [...QUESTION_BANK];
+      }
+
+      let selected = [];
+      if (unseen.length >= QUESTIONS_PER_ROUND) {
+        const fresh = fisherYatesShuffle(unseen.filter(q => !lastIds.includes(q.id)));
+        selected = fresh.slice(0, QUESTIONS_PER_ROUND);
+        if (selected.length < QUESTIONS_PER_ROUND) {
+          const picked = new Set(selected.map(q => q.id));
+          const remain = fisherYatesShuffle(unseen.filter(q => !picked.has(q.id)));
+          selected = selected.concat(remain.slice(0, QUESTIONS_PER_ROUND - selected.length));
+        }
+      } else {
+        selected = fisherYatesShuffle(unseen);
+        const picked = new Set(selected.map(q => q.id));
+        const others = fisherYatesShuffle(QUESTION_BANK.filter(q => !picked.has(q.id) && !lastIds.includes(q.id)));
+        selected = selected.concat(others.slice(0, QUESTIONS_PER_ROUND - selected.length));
+        if (selected.length < QUESTIONS_PER_ROUND) {
+          const fbIds = new Set(selected.map(q => q.id));
+          const fb = fisherYatesShuffle(QUESTION_BANK.filter(q => !fbIds.has(q.id)));
+          selected = selected.concat(fb.slice(0, QUESTIONS_PER_ROUND - selected.length));
+        }
+      }
+
+      currentQuestions = fisherYatesShuffle(selected);
+      userAnswers = {};
+      isSubmitted = false;
+
+      const roundIds = currentQuestions.map(q => q.id);
+      const updatedSeen = Array.from(new Set([...seenIds, ...roundIds]));
+      writeStorageArray(STORAGE_KEY_LAST, roundIds);
+      writeStorageArray(STORAGE_KEY_SEEN, updatedSeen);
+
+      elSeenCount.textContent = updatedSeen.length;
+      elRoundResetBadge.style.display = didResetPool ? "inline-flex" : "none";
+      elFilterWrongToggle.checked = false;
+      elResultBanner.classList.remove("show");
+      elSubmitFooter.style.display = "flex";
+
+      renderQuiz();
+      updateProgressUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuiz() {
+      FilmPlayer.stopAll();
+      elQuizList.innerHTML = "";
+
+      currentQuestions.forEach((q, idx) => {
+        const mod = MODULES[q.module];
+        const card = document.createElement("article");
+        card.className = "q-card";
+        card.id = `q-card-${idx}`;
+
+        const chosen = userAnswers[q.id];
+        const isCorrect = isSubmitted && chosen === q.ans;
+        const isWrong = isSubmitted && chosen !== q.ans;
+
+        if (isCorrect) card.classList.add("is-correct");
+        if (isWrong) card.classList.add("is-wrong");
+        if (isSubmitted && elFilterWrongToggle.checked && isCorrect) {
+          card.classList.add("hidden-by-filter");
+        }
+
+        const meta = document.createElement("div");
+        meta.className = "q-meta";
+        meta.innerHTML = `
+          <div class="q-index-wrap">
+            <span class="q-num">第 ${idx + 1} 題</span>
+            <span class="cat-tag ${mod.catClass}">模組 ${mod.key}：${mod.name}</span>
+            <span class="q-id">#${q.id}</span>
+          </div>
+          ${isSubmitted ? `<span class="status-chip ${isCorrect ? "status-correct" : "status-wrong"}">${isCorrect ? "✔ 答對了" : (chosen === undefined ? "✘ 未作答" : "✘ 答錯了")}</span>` : ""}
+        `;
+        card.appendChild(meta);
+
+        // 多媒體舞台：SVG 情境卡 + Canvas 互動短片播放器
+        const stage = document.createElement("div");
+        stage.className = "media-stage";
+        stage.innerHTML = `
+          <div class="media-grid">
+            <div class="svg-frame">${buildScenarioSVG(q)}</div>
+            <div class="film-frame">
+              <canvas class="film-canvas" id="film-${q.id}"></canvas>
+              <div class="film-scrubber" id="scrub-wrap-${q.id}" title="點擊跳轉動畫時間軸">
+                <div class="film-scrubber-fill" id="scrub-${q.id}"></div>
+              </div>
+              <div class="film-controls">
+                <span class="film-caption">${mod.caption}</span>
+                <div class="film-btns">
+                  <button type="button" class="btn-mini active" data-play="${q.id}">⏸ 暫停</button>
+                  <button type="button" class="btn-mini" data-replay="${q.id}">↺ 重播</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        card.appendChild(stage);
+
+        const qText = document.createElement("h3");
+        qText.className = "q-text";
+        qText.textContent = q.q;
+        card.appendChild(qText);
+
+        const optGrid = document.createElement("div");
+        optGrid.className = "options-grid";
+        q.opts.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt-btn";
+          if (!isSubmitted) {
+            if (chosen === optIdx) btn.classList.add("selected");
+            btn.addEventListener("click", () => {
+              userAnswers[q.id] = optIdx;
+              SoundFX.select();
+              optGrid.querySelectorAll(".opt-btn").forEach((sb, sIdx) => sb.classList.toggle("selected", sIdx === optIdx));
+              updateProgressUI();
+            });
+          } else {
+            btn.disabled = true;
+            if (optIdx === q.ans) btn.classList.add("review-correct");
+            else if (chosen === optIdx && chosen !== q.ans) btn.classList.add("review-wrong");
+          }
+          btn.innerHTML = `<span class="opt-letter">${OPTION_LETTERS[optIdx]}</span><span>${escapeHtml(optText)}</span>`;
+          optGrid.appendChild(btn);
+        });
+        card.appendChild(optGrid);
+
+        if (isSubmitted) {
+          const expBox = document.createElement("div");
+          expBox.className = `explanation-box ${isCorrect ? "correct" : "wrong"}`;
+          const userLabel = chosen === undefined ? "未作答" : `${OPTION_LETTERS[chosen]}. ${q.opts[chosen]}`;
+          const rightLabel = `${OPTION_LETTERS[q.ans]}. ${q.opts[q.ans]}`;
+          expBox.innerHTML = `
+            <div class="exp-row"><strong>你的答案：</strong>${escapeHtml(userLabel)}</div>
+            <div class="exp-row"><strong>正確答案：</strong><span style="color:#15803d;font-weight:800;">${escapeHtml(rightLabel)}</span></div>
+            <div class="exp-row" style="margin-top:8px;"><strong>原因解析：</strong>${escapeHtml(q.exp)}</div>
+            <div class="exp-tip">💡 學習小提示：${escapeHtml(q.tip)}</div>
+          `;
+          card.appendChild(expBox);
+        }
+
+        elQuizList.appendChild(card);
+
+        const canvas = card.querySelector(`#film-${q.id}`);
+        const scrubEl = card.querySelector(`#scrub-${q.id}`);
+        const scrubWrap = card.querySelector(`#scrub-wrap-${q.id}`);
+        const playBtn = card.querySelector(`[data-play="${q.id}"]`);
+        const replayBtn = card.querySelector(`[data-replay="${q.id}"]`);
+
+        if (canvas) requestAnimationFrame(() => FilmPlayer.register(q.id, canvas, scrubEl, mod.animMode));
+        if (playBtn) playBtn.addEventListener("click", () => FilmPlayer.toggle(q.id, playBtn));
+        if (replayBtn) replayBtn.addEventListener("click", () => FilmPlayer.replay(q.id, playBtn));
+        if (scrubWrap) {
+          scrubWrap.addEventListener("click", (e) => {
+            const rect = scrubWrap.getBoundingClientRect();
+            const ratio = (e.clientX - rect.left) / Math.max(1, rect.width);
+            FilmPlayer.seek(q.id, ratio);
+          });
+        }
+      });
+    }
+
+    function updateProgressUI() {
+      const answered = currentQuestions.filter(q => userAnswers[q.id] !== undefined).length;
+      const pct = Math.round((answered / QUESTIONS_PER_ROUND) * 100);
+      elProgressText.textContent = isSubmitted ? "本回合已批改完成！" : `已完成作答：${answered} / ${QUESTIONS_PER_ROUND} 題`;
+      elProgressPercent.textContent = isSubmitted ? "100%" : `${pct}%`;
+      elProgressFill.style.width = isSubmitted ? "100%" : `${pct}%`;
+
+      if (!isSubmitted) {
+        const remain = QUESTIONS_PER_ROUND - answered;
+        elSubmitHint.textContent = remain === 0
+          ? "太棒了！所有題目都答完了，點擊按鈕查看成績與四大模組分析吧！"
+          : `還有 ${remain} 題還沒作答，全部完成後再交卷更準確喔！`;
+      }
+
+      elQuickNav.innerHTML = "";
+      currentQuestions.forEach((q, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot-btn";
+        dot.textContent = idx + 1;
+        if (isSubmitted) dot.classList.add(userAnswers[q.id] === q.ans ? "correct" : "wrong");
+        else if (userAnswers[q.id] !== undefined) dot.classList.add("answered");
+
+        dot.addEventListener("click", () => {
+          const target = document.getElementById(`q-card-${idx}`);
+          if (target) {
+            if (target.classList.contains("hidden-by-filter")) {
+              elFilterWrongToggle.checked = false;
+              renderQuiz();
+            }
+            document.getElementById(`q-card-${idx}`).scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+        elQuickNav.appendChild(dot);
+      });
+    }
+
+    function handleSubmitClick() {
+      const answered = currentQuestions.filter(q => userAnswers[q.id] !== undefined).length;
+      const missing = QUESTIONS_PER_ROUND - answered;
+      if (missing > 0) {
+        openModal({
+          title: `還有 ${missing} 題未作答`,
+          message: `你目前完成了 ${answered} / ${QUESTIONS_PER_ROUND} 題，要回去補答，還是直接交卷查看成績？`,
+          buttons: [
+            {
+              text: "回去補答",
+              className: "btn-primary",
+              onClick: () => {
+                const idx = currentQuestions.findIndex(q => userAnswers[q.id] === undefined);
+                if (idx >= 0) document.getElementById(`q-card-${idx}`).scrollIntoView({ behavior: "smooth", block: "center" });
+              }
+            },
+            { text: "直接交卷", className: "btn-secondary", onClick: () => finalizeSubmit() }
+          ]
+        });
+      } else {
+        finalizeSubmit();
+      }
+    }
+
+    function finalizeSubmit() {
+      isSubmitted = true;
+      let correctCount = 0;
+      const modTallies = { 1: { c: 0, t: 0 }, 2: { c: 0, t: 0 }, 3: { c: 0, t: 0 }, 4: { c: 0, t: 0 } };
+
+      currentQuestions.forEach(q => {
+        modTallies[q.module].t += 1;
+        if (userAnswers[q.id] === q.ans) {
+          correctCount++;
+          modTallies[q.module].c += 1;
+        }
+      });
+
+      const score = Math.round((correctCount / QUESTIONS_PER_ROUND) * 100);
+      const wrongCount = QUESTIONS_PER_ROUND - correctCount;
+      SoundFX.complete(score);
+
+      // 寫入本回合歷史紀錄供匯出
+      const history = readStorageArray(STORAGE_KEY_HISTORY);
+      history.push({
+        timestamp: new Date().toISOString(),
+        score,
+        correctCount,
+        total: QUESTIONS_PER_ROUND,
+        questionIds: currentQuestions.map(q => q.id)
+      });
+      writeStorageArray(STORAGE_KEY_HISTORY, history.slice(-50));
+
+      elFinalScoreNum.textContent = score;
+      elFinalCorrectText.textContent = `答對 ${correctCount} / ${QUESTIONS_PER_ROUND} 題`;
+      elWrongCountNum.textContent = wrongCount;
+
+      if (score === 100) {
+        elResultBadge.textContent = "🏆 社群安全大師（滿分！）";
+        elResultHeadline.textContent = "太棒啦！100 分全對！";
+        elResultComment.textContent = "隱私保護、霸凌應對、演算法識讀與帳號安全都難不倒你！";
+      } else if (score >= 80) {
+        elResultBadge.textContent = "🛡️ 數位守護小尖兵";
+        elResultHeadline.textContent = "表現非常優秀！";
+        elResultComment.textContent = "把下面答錯的題目看一次解析，下次就能挑戰滿分！";
+      } else if (score >= 60) {
+        elResultBadge.textContent = "📱 聰明滑滑學徒";
+        elResultHeadline.textContent = "順利過關，繼續加油！";
+        elResultComment.textContent = "開啟「只顯示答錯 / 未答的題目」，把關鍵習慣記牢吧！";
+      } else {
+        elResultBadge.textContent = "🌱 社群新手村";
+        elResultHeadline.textContent = "很好的開始，別氣餒！";
+        elResultComment.textContent = "先看頂部的四句口訣與逐題解析，再按「再挑戰 10 題」！";
+      }
+
+      elModuleStats.innerHTML = [1, 2, 3, 4].map(k => {
+        const m = MODULES[k];
+        const st = modTallies[k];
+        const pct = st.t > 0 ? Math.round((st.c / st.t) * 100) : 0;
+        const label = st.t > 0 ? `${st.c}/${st.t} (${pct}%)` : "本回合未抽到";
+        return `
+          <div class="mod-stat-item">
+            <div class="mod-stat-top"><span>模組 ${k}・${m.name}</span><span>${label}</span></div>
+            <div class="mod-bar"><div class="mod-bar-fill" style="width:${st.t > 0 ? pct : 0}%;"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      elResultBanner.classList.add("show");
+      elSubmitFooter.style.display = "none";
+
+      renderQuiz();
+      updateProgressUI();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function exportHistoryJson() {
+      try {
+        const payload = {
+          title: "兒童社交媒體使用與安全素養練習題庫（100 題完整版）",
+          exportedAt: new Date().toISOString(),
+          seenQuestionIds: readStorageArray(STORAGE_KEY_SEEN),
+          roundsHistory: readStorageArray(STORAGE_KEY_HISTORY)
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "kids_social_media_safety_progress.json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast("已匯出學習紀錄 JSON 檔！");
+      } catch (e) {
+        showToast("無法匯出檔案，請稍後再試");
+      }
+    }
+
+    function handleResetProgress() {
+      openModal({
+        title: "確定要重置學習紀錄嗎？",
+        message: "這會清除已練習題數與測驗歷史紀錄，讓你從 0 / 100 題重新開始輪替。",
+        buttons: [
+          { text: "取消", className: "btn-secondary" },
+          {
+            text: "確認重置並換題",
+            className: "btn-primary",
+            onClick: () => {
+              try {
+                localStorage.removeItem(STORAGE_KEY_SEEN);
+                localStorage.removeItem(STORAGE_KEY_LAST);
+                localStorage.removeItem(STORAGE_KEY_HISTORY);
+              } catch (e) {}
+              drawNewRound();
+              showToast("已重置學習紀錄，為你抽出全新題目！");
+            }
+          }
+        ]
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    // 事件綁定
+    document.getElementById("btnRefreshQuiz").addEventListener("click", () => { drawNewRound(); showToast("已為你換上全新題目！"); });
+    document.getElementById("btnRetryNext").addEventListener("click", () => { drawNewRound(); showToast("新一輪挑戰開始！"); });
+    document.getElementById("btnSubmit").addEventListener("click", handleSubmitClick);
+    document.getElementById("btnResetTop").addEventListener("click", handleResetProgress);
+    document.getElementById("btnResetBottom").addEventListener("click", handleResetProgress);
+    document.getElementById("btnExportJson").addEventListener("click", exportHistoryJson);
+    elFilterWrongToggle.addEventListener("change", () => renderQuiz());
+
+    const btnFont = document.getElementById("btnFontToggle");
+    btnFont.addEventListener("click", () => {
+      const large = document.body.classList.toggle("large-text");
+      btnFont.textContent = large ? "🔤 字體：放大" : "🔤 字體：標準";
+      showToast(large ? "已切換為大字體模式" : "已恢復標準字體");
+    });
+
+    const btnSound = document.getElementById("btnSoundToggle");
+    btnSound.addEventListener("click", () => {
+      const on = SoundFX.toggle();
+      btnSound.textContent = on ? "🔊 音效：開" : "🔇 音效：靜音";
+      showToast(on ? "已開啟溫和音效" : "已切換為靜音");
+    });
+
+    window.addEventListener("DOMContentLoaded", () => drawNewRound());
+  </script>
+
+    <script>
+      (function() {
+        const exportFn = () => {
+          try {
+            const keys = Object.keys(localStorage).filter(k => k.includes("social_media") || k.includes("kids_") || k.includes("quiz"));
+            const stored = {};
+            keys.forEach(k => {
+              try { stored[k] = JSON.parse(localStorage.getItem(k)); } catch(e) { stored[k] = localStorage.getItem(k); }
+            });
+            const payload = {
+              title: "兒童社交媒體使用與安全素養練習題庫",
+              exportedAt: new Date().toISOString(),
+              storage: stored
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "kids_social_media_safety_progress.json";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            if (typeof showToast === "function") showToast("已匯出學習紀錄 JSON 檔！");
+          } catch (e) {}
+        };
+
+        ["btnSaveBar", "btnSaveJsonTop", "btnSaveJsonResult", "btnSaveTop", "btnSaveResult", "btnSaveFooter", "btnExportJson"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el && !el.dataset.unifiedBound) {
+            el.dataset.unifiedBound = "1";
+            el.addEventListener("click", () => {
+              if (typeof exportLearningRecord === "function") { exportLearningRecord(); return; }
+              if (typeof exportLearningRecordJSON === "function") { exportLearningRecordJSON(); return; }
+              if (typeof exportHistoryJson === "function") { exportHistoryJson(); return; }
+              exportFn();
+            });
+          }
+        });
+
+        const btnFont = document.getElementById("btnFontToggle");
+        if (btnFont && !btnFont.dataset.unifiedBound) {
+          btnFont.dataset.unifiedBound = "1";
+          btnFont.addEventListener("click", () => {
+            const large = document.body.classList.toggle("large-text");
+            document.body.style.fontSize = large ? "20.5px" : "";
+            btnFont.textContent = large ? "🔤 字體：放大" : "🔤 字體：標準";
+            if (typeof showToast === "function") showToast(large ? "已切換為大字體模式" : "已恢復標準字體");
+          });
+        }
+
+        const btnSound = document.getElementById("btnSoundToggle");
+        if (btnSound && !btnSound.dataset.unifiedBound) {
+          btnSound.dataset.unifiedBound = "1";
+          let muted = true;
+          btnSound.addEventListener("click", () => {
+            if (typeof SoundFX !== "undefined" && typeof SoundFX.toggle === "function") {
+              const on = SoundFX.toggle();
+              btnSound.textContent = on ? "🔊 音效：開" : "🔇 音效：靜音";
+            } else {
+              muted = !muted;
+              btnSound.textContent = muted ? "🔇 音效：靜音" : "🔊 音效：開";
+            }
+          });
+        }
+      })();
+    </script>
+    
+
+    <script>
+      (function() {
+        function getTodayYYYYMMDD() {
+          const d = new Date();
+          const y = d.getFullYear();
+          const m = String(d.getMonth() + 1).padStart(2, '0');
+          const day = String(d.getDate()).padStart(2, '0');
+          return `${y}${m}${day}`;
+        }
+
+        function getSanitizedStudentInfo() {
+          const gradeEl = document.getElementById('studentGrade');
+          const nameEl = document.getElementById('studentName');
+          const grade = (gradeEl ? gradeEl.value : '').trim() || '未填寫年級班級';
+          const name = (nameEl ? nameEl.value : '').trim() || '未填寫姓名';
+          const safeGrade = grade.replace(/[\\/:*?"<>|\s]+/g, '');
+          const safeName = name.replace(/[\\/:*?"<>|\s]+/g, '');
+          return { grade, name, safeGrade, safeName };
+        }
+
+        function buildPdfFileName() {
+          const info = getSanitizedStudentInfo();
+          return `${getTodayYYYYMMDD()}_${info.safeGrade}_${info.safeName}`;
+        }
+
+        function updatePdfHeader() {
+          const header = document.getElementById('pdfStudentHeader');
+          if (!header) return;
+          const info = getSanitizedStudentInfo();
+          const score = document.getElementById('finalScoreNum')?.textContent || '0';
+          const correctTxt = document.getElementById('finalCorrectText')?.textContent || '';
+          const d = new Date();
+          const dateStr = `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
+          const perQ = (100 / QUESTIONS_PER_ROUND).toFixed(QUESTIONS_PER_ROUND === 20 ? 0 : 0);
+          header.innerHTML = `
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-weight:700;">
+              <span>測驗名稱：兒童社交媒體使用與安全素養練習題庫</span>
+              <span>日期：${dateStr}</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:6px; font-weight:700;">
+              <span>年級班級：${info.grade}</span>
+              <span>姓名：${info.name}</span>
+              <span>題型：${QUESTIONS_PER_ROUND} 題選擇題（每題 ${perQ} 分）</span>
+              <span style="color:#15803d;">總分：${score} 分（${correctTxt}）</span>
+            </div>
+          `;
+        }
+
+        function triggerPdfDownload() {
+          updatePdfHeader();
+          const originalTitle = document.title;
+          const pdfFileName = buildPdfFileName();
+          document.title = pdfFileName;
+          if (typeof showToast === 'function') {
+            showToast(`正在開啟 PDF 存檔：${pdfFileName}.pdf`);
+          }
+          setTimeout(() => {
+            window.print();
+            setTimeout(() => { document.title = originalTitle; }, 1200);
+          }, 250);
+        }
+
+        // 題型選擇切換
+        const modeSelect = document.getElementById('quizModeSelect');
+        if (modeSelect) {
+          modeSelect.addEventListener('change', () => {
+            QUESTIONS_PER_ROUND = parseInt(modeSelect.value, 10) || 20;
+            const rangeEl = document.getElementById('roundRangeText');
+            if (rangeEl) rangeEl.textContent = `1～${QUESTIONS_PER_ROUND}`;
+            if (typeof drawNewRound === 'function') {
+              drawNewRound();
+            }
+            if (typeof showToast === 'function') {
+              const perQ = Math.round(100 / QUESTIONS_PER_ROUND);
+              showToast(`已切換為 ${QUESTIONS_PER_ROUND} 題選擇題（每題 ${perQ} 分）`);
+            }
+          });
+        }
+
+        // 下載 PDF 按鈕
+        const btnPdf = document.getElementById('btnDownloadPdf');
+        if (btnPdf) {
+          btnPdf.addEventListener('click', triggerPdfDownload);
+        }
+
+        // 攔截原本的 finalizeSubmit，確保評分後自動觸發 PDF 存檔
+        if (typeof window.finalizeSubmit === 'function') {
+          const origFinalize = window.finalizeSubmit;
+          window.finalizeSubmit = function() {
+            origFinalize();
+            // 展開所有答對與答錯的題目解析以便完整輸出 PDF
+            const filterToggle = document.getElementById('filterWrongToggle');
+            if (filterToggle && filterToggle.checked) {
+              filterToggle.checked = false;
+              if (typeof renderQuiz === 'function') renderQuiz();
+            }
+            setTimeout(triggerPdfDownload, 450);
+          };
+        }
+
+        // 攔截送出前檢查學生是否已填寫年級班級與姓名
+        const btnSubmit = document.getElementById('btnSubmit');
+        if (btnSubmit) {
+          btnSubmit.addEventListener('click', function(e) {
+            const grade = (document.getElementById('studentGrade')?.value || '').trim();
+            const name = (document.getElementById('studentName')?.value || '').trim();
+            if (!grade || !name) {
+              e.stopImmediatePropagation();
+              if (typeof openModal === 'function') {
+                openModal({
+                  title: '請先填寫學生資料',
+                  message: '為了產生正確的 PDF 成績單檔名（日期_年級_姓名），請先填寫「年級班級」與「學生姓名」！',
+                  buttons: [
+                    {
+                      text: '回去填寫',
+                      className: 'btn-primary',
+                      onClick: () => {
+                        const target = !grade ? document.getElementById('studentGrade') : document.getElementById('studentName');
+                        if (target) {
+                          target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                          target.focus();
+                        }
+                      }
+                    }
+                  ]
+                });
+              } else {
+                alert('請先填寫年級班級與學生姓名！');
+              }
+            }
+          }, true);
+        }
+      })();
+    </script>
+    
+
+    <style>
+      .btn-pdf {
+        background: #fee2e2 !important;
+        color: #991b1b !important;
+        border: 1.5px solid #fca5a5 !important;
+        border-radius: 12px !important;
+        padding: 10px 16px !important;
+        font-size: 0.95rem !important;
+        font-weight: 800 !important;
+        box-shadow: none !important;
+        cursor: pointer !important;
+      }
+      .btn-pdf:hover {
+        background: #fecaca !important;
+      }
+      .page-footer .footer-btn-pdf {
+        background: #fef2f2 !important;
+        color: #991b1b !important;
+        border: 1.5px solid #fca5a5 !important;
+        border-radius: 12px !important;
+        padding: 10px 20px !important;
+        font-size: 0.96rem !important;
+        font-weight: 800 !important;
+      }
+      .page-footer .footer-btn-pdf:hover {
+        background: #fee2e2 !important;
+      }
+    </style>
+    <script>
+      (function() {
+        const PDF_TITLE = '兒童社交媒體使用與安全素養練習題庫';
+        const PDF_PREFIX = 'kids_social_media_safety';
+        const ACCENT_HEX = '#4f46e5';
+
+        function b64ToUint8(b64) {
+          const bin = atob(b64);
+          const arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          return arr;
+        }
+
+        function buildPdfBlobFromJpegs(jpegList) {
+          // jpegList: array of { bytes: Uint8Array, width: number, height: number }
+          const encoder = new TextEncoder();
+          const chunks = [];
+          let offset = 0;
+          const offsets = [0]; // 1-indexed object offsets
+
+          function pushBytes(u8) {
+            chunks.push(u8);
+            offset += u8.length;
+          }
+          function pushStr(s) {
+            pushBytes(encoder.encode(s));
+          }
+          function beginObj(num) {
+            offsets[num] = offset;
+            pushStr(num + " 0 obj\n");
+          }
+
+          pushStr("%PDF-1.4\n%\xFF\xFF\xFF\xFF\n");
+
+          const numPages = jpegList.length;
+          // Obj 1: Catalog
+          // Obj 2: Pages
+          // For each page i (0..numPages-1):
+          //   pageObj = 3 + i*3
+          //   imgObj  = 4 + i*3
+          //   contObj = 5 + i*3
+          const pageIds = [];
+          for (let i = 0; i < numPages; i++) pageIds.push(3 + i * 3);
+
+          beginObj(1);
+          pushStr("<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+          beginObj(2);
+          pushStr("<< /Type /Pages /Kids [" + pageIds.map(id => id + " 0 R").join(" ") + "] /Count " + numPages + " >>\nendobj\n");
+
+          const pageW = 595.28; // A4 width in pt
+          const pageH = 841.89; // A4 height in pt
+
+          for (let i = 0; i < numPages; i++) {
+            const jpg = jpegList[i];
+            const pageObj = 3 + i * 3;
+            const imgObj  = 4 + i * 3;
+            const contObj = 5 + i * 3;
+            const imgName = "/Im" + i;
+
+            const contentStream = "q\n" + pageW.toFixed(2) + " 0 0 " + pageH.toFixed(2) + " 0 0 cm\n" + imgName + " Do\nQ\n";
+            const contentBytes = encoder.encode(contentStream);
+
+            beginObj(pageObj);
+            pushStr(
+              "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + pageW.toFixed(2) + " " + pageH.toFixed(2) + "] " +
+              "/Resources << /XObject << " + imgName + " " + imgObj + " 0 R >> >> " +
+              "/Contents " + contObj + " 0 R >>\nendobj\n"
+            );
+
+            beginObj(imgObj);
+            pushStr(
+              "<< /Type /XObject /Subtype /Image /Width " + jpg.width + " /Height " + jpg.height +
+              " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpg.bytes.length + " >>\nstream\n"
+            );
+            pushBytes(jpg.bytes);
+            pushStr("\nendstream\nendobj\n");
+
+            beginObj(contObj);
+            pushStr("<< /Length " + contentBytes.length + " >>\nstream\n");
+            pushBytes(contentBytes);
+            pushStr("endstream\nendobj\n");
+          }
+
+          const totalObjs = 2 + numPages * 3;
+          const xrefOffset = offset;
+          pushStr("xref\n0 " + (totalObjs + 1) + "\n");
+          pushStr("0000000000 65535 f \n");
+          for (let i = 1; i <= totalObjs; i++) {
+            pushStr(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
+          }
+          pushStr(
+            "trailer\n<< /Size " + (totalObjs + 1) + " /Root 1 0 R >>\n" +
+            "startxref\n" + xrefOffset + "\n%%EOF"
+          );
+
+          return new Blob(chunks, { type: "application/pdf" });
+        }
+
+        function wrapText(ctx, text, maxWidth) {
+          const chars = Array.from(String(text || ""));
+          const lines = [];
+          let line = "";
+          for (let i = 0; i < chars.length; i++) {
+            const test = line + chars[i];
+            if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+              lines.push(line);
+              line = chars[i];
+            } else {
+              line = test;
+            }
+          }
+          if (line) lines.push(line);
+          return lines;
+        }
+
+        function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.arcTo(x + w, y, x + w, y + h, r);
+          ctx.arcTo(x + w, y + h, x, y + h, r);
+          ctx.arcTo(x, y + h, x, y, r);
+          ctx.arcTo(x, y, x + w, y, r);
+          ctx.closePath();
+          if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+          if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+        }
+
+        function exportScoreReportPDF() {
+          const qs = (typeof currentQuestions !== "undefined" && Array.isArray(currentQuestions)) ? currentQuestions : [];
+          const ansMap = (typeof userAnswers !== "undefined" && userAnswers) ? userAnswers : {};
+          const letters = ["A", "B", "C", "D"];
+
+          if (!qs.length) {
+            if (typeof showToast === "function") showToast("目前沒有題目可匯出！");
+            return;
+          }
+
+          const W = 1240; // A4 @ 150 DPI
+          const H = 1754;
+          const M = 68;
+          const contentW = W - M * 2;
+          const FONT = '"PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif';
+
+          const now = new Date();
+          const pad = n => String(n).padStart(2, "0");
+          const dateStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+          const fileDate = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}_${pad(now.getHours())}${pad(now.getMinutes())}`;
+
+          let correctCount = 0;
+          let skippedCount = 0;
+          const items = qs.map((q, idx) => {
+            const opts = q.opts || q.options || [];
+            const rightIdx = (q.ans !== undefined) ? q.ans : q.answer;
+            const chosenIdx = ansMap[q.id];
+            const isSkipped = chosenIdx === undefined;
+            const isCorrect = !isSkipped && chosenIdx === rightIdx;
+            if (isCorrect) correctCount++;
+            if (isSkipped) skippedCount++;
+            const modName = q.category || (typeof MODULES !== "undefined" && MODULES[q.module] ? MODULES[q.module].name : "綜合");
+            return {
+              num: idx + 1,
+              id: q.id,
+              modName,
+              qText: q.q || q.question || "",
+              userAns: isSkipped ? "未作答" : `${letters[chosenIdx]}. ${opts[chosenIdx]}`,
+              rightAns: `${letters[rightIdx]}. ${opts[rightIdx]}`,
+              isCorrect,
+              isSkipped,
+              exp: q.exp || q.explanation || "",
+              tip: q.tip || ""
+            };
+          });
+
+          const total = qs.length;
+          const score = Math.round((correctCount / total) * 100);
+          const wrongCount = total - correctCount - skippedCount;
+
+          // Build pages
+          const pages = [];
+          function createPage() {
+            const canvas = document.createElement("canvas");
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, W, H);
+            return { canvas, ctx };
+          }
+
+          let page = createPage();
+          let ctx = page.ctx;
+          let y = M;
+
+          // Header banner
+          roundRect(ctx, M, y, contentW, 148, 22, ACCENT_HEX, null);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `bold 40px ${FONT}`;
+          ctx.textAlign = "left";
+          ctx.fillText(PDF_TITLE, M + 36, y + 66);
+          ctx.font = `600 24px ${FONT}`;
+          ctx.fillStyle = "rgba(255,255,255,0.92)";
+          ctx.fillText(`測驗成績單  |  匯出時間：${dateStr}`, M + 36, y + 112);
+          y += 176;
+
+          // Score summary box
+          roundRect(ctx, M, y, contentW, 138, 18, "#f8fafc", "#cbd5e1");
+          // Score circle
+          ctx.beginPath();
+          ctx.arc(M + 88, y + 69, 48, 0, Math.PI * 2);
+          ctx.fillStyle = ACCENT_HEX;
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "center";
+          ctx.font = `bold 38px ${FONT}`;
+          ctx.fillText(String(score), M + 88, y + 76);
+          ctx.font = `bold 18px ${FONT}`;
+          ctx.fillText("分", M + 88, y + 102);
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#0f172a";
+          ctx.font = `bold 30px ${FONT}`;
+          ctx.fillText(`答對 ${correctCount} / ${total} 題（答錯 ${wrongCount} 題、未作答 ${skippedCount} 題）`, M + 168, y + 58);
+
+          const submittedFlag = (typeof isSubmitted !== "undefined" && isSubmitted);
+          const badge = score === 100 ? "🏆 滿分大師！" : score >= 80 ? "🌟 表現非常優秀！" : score >= 60 ? "👍 順利過關，繼續加油！" : "🌱 再複習一次錯題會更強！";
+          ctx.fillStyle = "#475569";
+          ctx.font = `600 23px ${FONT}`;
+          ctx.fillText(submittedFlag ? badge : "（提示：本回合尚未按下交卷，以下為目前作答紀錄）", M + 168, y + 102);
+          y += 168;
+
+          // Section title
+          ctx.fillStyle = "#0f172a";
+          ctx.font = `bold 28px ${FONT}`;
+          ctx.fillText("📝 作答明細與解析", M, y + 26);
+          y += 46;
+
+          const maxY = H - 78;
+
+          for (let i = 0; i < items.length; i++) {
+            const it = items[i];
+            ctx.font = `bold 23px ${FONT}`;
+            const qLines = wrapText(ctx, `第 ${it.num} 題 [${it.modName}]  ${it.qText}`, contentW - 44);
+            ctx.font = `600 20px ${FONT}`;
+            const uaLines = wrapText(ctx, `你的答案：${it.userAns}`, contentW - 44);
+            const raLines = wrapText(ctx, `正確答案：${it.rightAns}`, contentW - 44);
+            const exLines = wrapText(ctx, `解析：${it.exp}`, contentW - 44);
+            const tipLines = it.tip ? wrapText(ctx, `小提示：${it.tip}`, contentW - 44) : [];
+
+            const cardH = 30 + qLines.length * 32 + uaLines.length * 28 + raLines.length * 28 + exLines.length * 28 + tipLines.length * 28 + 26;
+
+            if (y + cardH > maxY && y > M + 120) {
+              pages.push(page);
+              page = createPage();
+              ctx = page.ctx;
+              y = M;
+              ctx.fillStyle = "#475569";
+              ctx.font = `bold 22px ${FONT}`;
+              ctx.textAlign = "left";
+              ctx.fillText(`${PDF_TITLE} — 成績單（續）`, M, y + 20);
+              y += 44;
+            }
+
+            const bg = it.isCorrect ? "#f0fdf4" : "#fef2f2";
+            const bd = it.isCorrect ? "#86efac" : "#fca5a5";
+            roundRect(ctx, M, y, contentW, cardH, 14, bg, bd);
+
+            let cy = y + 34;
+            ctx.textAlign = "left";
+            ctx.fillStyle = it.isCorrect ? "#15803d" : "#b91c1c";
+            ctx.font = `bold 23px ${FONT}`;
+            qLines.forEach(line => {
+              ctx.fillText(line, M + 22, cy);
+              cy += 32;
+            });
+
+            cy += 4;
+            ctx.fillStyle = "#1e293b";
+            ctx.font = `600 20px ${FONT}`;
+            uaLines.forEach(line => {
+              ctx.fillText(line, M + 22, cy);
+              cy += 28;
+            });
+
+            ctx.fillStyle = "#15803d";
+            raLines.forEach(line => {
+              ctx.fillText(line, M + 22, cy);
+              cy += 28;
+            });
+
+            ctx.fillStyle = "#334155";
+            exLines.forEach(line => {
+              ctx.fillText(line, M + 22, cy);
+              cy += 28;
+            });
+
+            if (tipLines.length) {
+              ctx.fillStyle = "#92400e";
+              tipLines.forEach(line => {
+                ctx.fillText(line, M + 22, cy);
+                cy += 28;
+              });
+            }
+
+            y += cardH + 18;
+          }
+
+          pages.push(page);
+
+          // Draw page numbers
+          const totalPages = pages.length;
+          pages.forEach((p, idx) => {
+            p.ctx.fillStyle = "#64748b";
+            p.ctx.font = `600 18px ${FONT}`;
+            p.ctx.textAlign = "center";
+            p.ctx.fillText(`第 ${idx + 1} / ${totalPages} 頁  •  離線單檔自動產生 PDF`, W / 2, H - 30);
+          });
+
+          const jpegList = pages.map(p => {
+            const dataUrl = p.canvas.toDataURL("image/jpeg", 0.90);
+            const b64 = dataUrl.split(",")[1];
+            return { bytes: b64ToUint8(b64), width: p.canvas.width, height: p.canvas.height };
+          });
+
+          const pdfBlob = buildPdfBlobFromJpegs(jpegList);
+          const url = URL.createObjectURL(pdfBlob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${PDF_PREFIX}_score_report_${fileDate}.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          if (typeof showToast === "function") showToast("📄 已直接產生並下載 PDF 成績單！");
+        }
+
+        window.exportScoreReportPDF = exportScoreReportPDF;
+
+        // Bind PDF buttons
+        document.querySelectorAll(".js-download-pdf").forEach(btn => {
+          if (!btn.dataset.pdfBound) {
+            btn.dataset.pdfBound = "1";
+            btn.addEventListener("click", exportScoreReportPDF);
+          }
+        });
+      })();
+    </script>
+
+</body>
+</html>
