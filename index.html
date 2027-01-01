@@ -2242,7 +2242,12 @@
         const url = URL.createObjectURL(pdfBlob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `${PDF_PREFIX}_score_report_${fileDate}.pdf`;
+        const yyyymmdd = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
+          const rawGrade = (document.getElementById("studentGrade")?.value || "未填寫年級班級").trim() || "未填寫年級班級";
+          const rawName = (document.getElementById("studentName")?.value || "未填寫姓名").trim() || "未填寫姓名";
+          const safeGrade = rawGrade.replace(/[\\\/:*?"<>|\s]+/g, "_");
+          const safeName = rawName.replace(/[\\\/:*?"<>|\s]+/g, "_");
+          a.download = `${yyyymmdd}_${safeGrade}_${safeName}.pdf`;
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1500);
         if (typeof showToast === "function") showToast("📄 已產生並下載 PDF 成績單！");
