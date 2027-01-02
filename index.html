@@ -442,12 +442,12 @@
 
     /* 多媒體情境舞台 */
     .media-stage {
-      background: #0f172a;
+      background: #eef2ff;
       border-radius: var(--radius-md);
       padding: 12px;
       margin-bottom: 16px;
-      border: 2px solid #1e293b;
-      color: #f8fafc;
+      border: 2px solid #c7d2fe;
+      color: #1e293b;
     }
 
     .media-grid {
@@ -458,22 +458,22 @@
     }
 
     .svg-frame {
-      background: #1e293b;
+      background: #ffffff;
       border-radius: var(--radius-sm);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       min-height: 158px;
-      border: 1px solid #334155;
+      border: 2px solid #cbd5e1;
     }
 
     .svg-frame svg { width: 100%; height: 100%; max-height: 180px; display: block; }
 
     .film-frame {
-      background: #020617;
+      background: #ffffff;
       border-radius: var(--radius-sm);
-      border: 1px solid #334155;
+      border: 2px solid #cbd5e1;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -501,13 +501,14 @@
       justify-content: space-between;
       gap: 8px;
       padding: 7px 10px;
-      background: #1e293b;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
       font-size: 0.84rem;
     }
 
     .film-caption {
-      color: #e2e8f0;
-      font-weight: 600;
+      color: #334155;
+      font-weight: 700;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -1031,7 +1032,8 @@
         <span class="stat-pill">📚 題庫進度：<strong id="seenCountText">0</strong> / 100 題</span>
         <span class="stat-pill">🎯 本回合：第 <strong id="roundRangeText">1～20</strong> 題</span>
         <span class="stat-pill" id="roundResetBadge" style="display:none; background:#fef3c7; border-color:#fcd34d; color:#92400e;">✨ 已完成一輪，已重置題池！</span>
-        <span class="stat-pill">👁️ 瀏覽次數：<strong id="viewCountText">0</strong> 次</span>
+        <span class="stat-pill">👤 訪客人數：<strong id="visitorCountText">0</strong> 人</span>
+        <span class="stat-pill">👁️ 瀏覽人次：<strong id="viewCountText">0</strong> 人次</span>
       </div>
       <div class="btn-group">
         <button type="button" class="btn-save" id="btnSaveBar">💾 儲存學習紀錄 (JSON)</button>
@@ -1311,32 +1313,49 @@
 
     function buildScenarioSVG(q) {
       const mod = MODULES[q.module];
-      const palette = { 1: "#0284c7", 2: "#e11d48", 3: "#7c3aed", 4: "#0d9488" };
-      const accent = palette[q.module] || "#4f46e5";
-      const iconMap = { 1: "📍", 2: "💬", 3: "✨", 4: "🔐" };
+      const theme = {
+        1: { bg1: "#dbeafe", bg2: "#fef9c3", accent: "#0284c7", bubble: "#ffffff", icon: "📍", sticker: "🐻", titleColor: "#0369a1", pill: "#bae6fd" },
+        2: { bg1: "#ffe4e6", bg2: "#fef3c7", accent: "#e11d48", bubble: "#ffffff", icon: "💬", sticker: "🐰", titleColor: "#be123c", pill: "#fecdd3" },
+        3: { bg1: "#ede9fe", bg2: "#e0f2fe", accent: "#7c3aed", bubble: "#ffffff", icon: "✨", sticker: "🦊", titleColor: "#6d28d9", pill: "#ddd6fe" },
+        4: { bg1: "#ccfbf1", bg2: "#fef9c3", accent: "#0d9488", bubble: "#ffffff", icon: "🔐", sticker: "🐼", titleColor: "#0f766e", pill: "#99f6e4" }
+      }[q.module] || { bg1: "#e0e7ff", bg2: "#fef9c3", accent: "#4f46e5", bubble: "#ffffff", icon: "🛡️", sticker: "🐱", titleColor: "#3730a3", pill: "#c7d2fe" };
       const safeTag = escapeSvgText(q.tag);
       const safeBadge = escapeSvgText(mod.badge);
       return `
-        <svg viewBox="0 0 320 160" role="img" aria-label="${safeTag}情境圖">
+        <svg viewBox="0 0 320 160" role="img" aria-label="${safeTag}卡通情境圖">
           <defs>
             <linearGradient id="g-${q.id}" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#0f172a"/>
-              <stop offset="100%" stop-color="#1e293b"/>
+              <stop offset="0%" stop-color="${theme.bg1}"/>
+              <stop offset="100%" stop-color="${theme.bg2}"/>
             </linearGradient>
           </defs>
-          <rect width="320" height="160" rx="10" fill="url(#g-${q.id})"/>
-          <rect x="16" y="14" width="288" height="132" rx="10" fill="#0b1220" stroke="${accent}" stroke-width="2"/>
-          <circle cx="34" cy="30" r="5" fill="#f43f5e"/>
-          <circle cx="50" cy="30" r="5" fill="#f59e0b"/>
-          <circle cx="66" cy="30" r="5" fill="#10b981"/>
-          <rect x="86" y="22" width="198" height="16" rx="8" fill="#1e293b"/>
-          <text x="185" y="34" text-anchor="middle" fill="#cbd5e1" font-size="10" font-family="monospace">${safeBadge}</text>
-          <circle cx="72" cy="92" r="28" fill="${accent}" fill-opacity="0.22" stroke="${accent}" stroke-width="2"/>
-          <text x="72" y="101" text-anchor="middle" font-size="26">${iconMap[q.module]}</text>
-          <rect x="114" y="60" width="174" height="64" rx="10" fill="#1e293b" stroke="#334155"/>
-          <text x="126" y="84" fill="#f8fafc" font-size="15" font-weight="bold">${safeTag}</text>
-          <rect x="126" y="95" width="132" height="8" rx="4" fill="#475569"/>
-          <rect x="126" y="109" width="88" height="8" rx="4" fill="${accent}" fill-opacity="0.75"/>
+          <!-- 可愛粉彩背景與雲朵 -->
+          <rect width="320" height="160" rx="14" fill="url(#g-${q.id})"/>
+          <circle cx="48" cy="36" r="18" fill="#ffffff" fill-opacity="0.72"/>
+          <circle cx="64" cy="34" r="14" fill="#ffffff" fill-opacity="0.72"/>
+          <circle cx="272" cy="132" r="22" fill="#ffffff" fill-opacity="0.65"/>
+          <circle cx="250" cy="138" r="14" fill="#ffffff" fill-opacity="0.65"/>
+          <!-- 小星星裝飾 -->
+          <text x="278" y="34" font-size="14">⭐</text>
+          <text x="22" y="138" font-size="13">🌈</text>
+          <text x="150" y="146" font-size="12">✨</text>
+          <!-- 外框卡片 -->
+          <rect x="14" y="14" width="292" height="132" rx="16" fill="#ffffff" fill-opacity="0.78" stroke="${theme.accent}" stroke-width="3" stroke-dasharray="8 4"/>
+          <!-- 上方可愛標籤 -->
+          <rect x="28" y="24" width="166" height="24" rx="12" fill="${theme.pill}"/>
+          <text x="111" y="40" text-anchor="middle" fill="${theme.titleColor}" font-size="12" font-weight="bold">${safeBadge}</text>
+          <!-- 左側卡通小動物夥伴 -->
+          <circle cx="72" cy="96" r="31" fill="${theme.pill}" stroke="#ffffff" stroke-width="4"/>
+          <text x="72" y="108" text-anchor="middle" font-size="38">${theme.sticker}</text>
+          <circle cx="96" cy="74" r="14" fill="#ffffff" stroke="${theme.accent}" stroke-width="2"/>
+          <text x="96" y="80" text-anchor="middle" font-size="15">${theme.icon}</text>
+          <!-- 右側可愛對話泡泡 -->
+          <rect x="118" y="60" width="174" height="66" rx="16" fill="${theme.bubble}" stroke="${theme.accent}" stroke-width="2.5"/>
+          <polygon points="118,86 108,92 118,98" fill="${theme.bubble}" stroke="${theme.accent}" stroke-width="2"/>
+          <text x="132" y="86" fill="${theme.titleColor}" font-size="16" font-weight="bold">${safeTag}</text>
+          <rect x="132" y="96" width="128" height="8" rx="4" fill="${theme.pill}"/>
+          <rect x="132" y="110" width="84" height="8" rx="4" fill="${theme.accent}" fill-opacity="0.75"/>
+          <text x="272" y="116" font-size="16">💡</text>
         </svg>
       `;
     }
@@ -1354,69 +1373,149 @@
         if (f.scrubberEl) f.scrubberEl.style.width = `${(t / DURATION) * 100}%`;
 
         ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = "#020617";
+
+        // 可愛粉彩漸層背景
+        const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+        if (f.mode === "location") {
+          bgGrad.addColorStop(0, "#e0f2fe");
+          bgGrad.addColorStop(1, "#fef9c3");
+        } else if (f.mode === "notif") {
+          bgGrad.addColorStop(0, "#ffe4e6");
+          bgGrad.addColorStop(1, "#ffedd5");
+        } else if (f.mode === "feed") {
+          bgGrad.addColorStop(0, "#ede9fe");
+          bgGrad.addColorStop(1, "#fce7f3");
+        } else {
+          bgGrad.addColorStop(0, "#ccfbf1");
+          bgGrad.addColorStop(1, "#fef9c3");
+        }
+        ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, w, h);
 
+        // 漂浮可愛小雲朵 / 圓點裝飾
+        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+        const cloudX = (t * 16) % (w + 60) - 30;
+        ctx.beginPath();
+        ctx.arc(cloudX, 22, 12, 0, Math.PI * 2);
+        ctx.arc(cloudX + 14, 18, 15, 0, Math.PI * 2);
+        ctx.arc(cloudX + 28, 22, 11, 0, Math.PI * 2);
+        ctx.fill();
+
+        const bob = Math.sin(t * 5) * 4;
+
         if (f.mode === "location") {
-          const cx = 68, cy = 62;
+          const cx = 62, cy = 62 + bob * 0.6;
           for (let i = 0; i < 3; i++) {
-            const r = ((t * 28 + i * 18) % 52) + 8;
-            const alpha = Math.max(0, 1 - (r - 8) / 52);
+            const r = ((t * 24 + i * 16) % 44) + 10;
+            const alpha = Math.max(0, 1 - (r - 10) / 44);
             ctx.beginPath();
             ctx.arc(cx, cy, r, 0, Math.PI * 2);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${alpha * 0.85})`;
-            ctx.lineWidth = 2;
+            ctx.strokeStyle = `rgba(2, 132, 199, ${alpha * 0.75})`;
+            ctx.lineWidth = 3;
             ctx.stroke();
           }
-          ctx.fillStyle = "#38bdf8";
+          // 可愛小熊與定位圖示
+          ctx.fillStyle = "#ffffff";
           ctx.beginPath();
-          ctx.arc(cx, cy, 7, 0, Math.PI * 2);
+          ctx.arc(cx, cy, 20, 0, Math.PI * 2);
           ctx.fill();
-          ctx.fillStyle = "#e0f2fe";
+          ctx.font = "24px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("🐻", cx, cy + 8);
+          ctx.textAlign = "left";
+
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(108, 22, w - 122, 80, 14);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#0369a1";
           ctx.font = "bold 14px sans-serif";
-          ctx.fillText("📍 即時定位擴散模擬", 136, 46);
-          ctx.fillStyle = "#94a3b8";
-          ctx.font = "13px sans-serif";
-          ctx.fillText("字幕：公開打卡會暴露行蹤，先關定位再分享！", 136, 76);
+          ctx.fillText("📍 小提醒：定位關掉更安全！", 122, 50);
+          ctx.fillStyle = "#334155";
+          ctx.font = "bold 12px sans-serif";
+          ctx.fillText("公開打卡會讓陌生人知道你在哪，", 122, 74);
+          ctx.fillText("回家再分享照片才安心喔～", 122, 92);
         } else if (f.mode === "notif") {
           const count = Math.min(3, Math.floor(t / 1.4) + 1);
+          const items = [
+            { text: "🐰 群組：快把醜照傳出去！", bg: "#fff1f2", stroke: "#fb7185", color: "#9f1239" },
+            { text: "😟 陌生人：你怎麼都不回我？", bg: "#fef3c7", stroke: "#fbbf24", color: "#92400e" },
+            { text: "🛡️ 好方法：先截圖 → 快找大人！", bg: "#dcfce7", stroke: "#4ade80", color: "#166534" }
+          ];
           for (let i = 0; i < count; i++) {
-            const y = 16 + i * 32;
-            ctx.fillStyle = i === 2 ? "rgba(244,63,94,0.25)" : "#1e293b";
-            ctx.fillRect(16, y, w - 32, 26);
-            ctx.fillStyle = i === 2 ? "#fda4af" : "#e2e8f0";
-            ctx.font = "bold 12px sans-serif";
-            const msg = i === 0 ? "💬 群組：快轉發那張醜照！" : (i === 1 ? "💬 匿名：你怎麼不回？" : "🛡 建議：先截圖存證 → 找大人");
-            ctx.fillText(msg, 24, y + 17);
+            const y = 14 + i * 33 + (i === count - 1 ? bob * 0.4 : 0);
+            ctx.fillStyle = items[i].bg;
+            ctx.strokeStyle = items[i].stroke;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(14, y, w - 28, 27, 10);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = items[i].color;
+            ctx.font = "bold 12.5px sans-serif";
+            ctx.fillText(items[i].text, 24, y + 18);
           }
         } else if (f.mode === "feed") {
-          const shift = (t * 24) % 44;
-          ctx.fillStyle = "#1e293b";
-          ctx.fillRect(16, 20 - shift * 0.2, w - 32, 34);
-          ctx.fillStyle = "#c4b5fd";
+          const shift = Math.sin(t * 3) * 4;
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#c084fc";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(16, 16 + shift * 0.5, w - 32, 42, 12);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#6d28d9";
           ctx.font = "bold 13px sans-serif";
-          ctx.fillText("✨ 演算法推播：同款濾鏡／#贊助合作", 24, 42 - shift * 0.2);
-          ctx.fillStyle = "#0f172a";
-          ctx.strokeStyle = "#a78bfa";
-          ctx.lineWidth = 1.5;
-          ctx.fillRect(16, 66, w - 32, 42);
-          ctx.strokeRect(16, 66, w - 32, 42);
-          ctx.fillStyle = "#f8fafc";
-          ctx.font = "13px sans-serif";
-          ctx.fillText("字幕：熱門與美顏不等於真實，查證後再信！", 24, 92);
+          ctx.fillText("🦊 熱門推播：超美濾鏡 ／ #贊助合作", 28, 42 + shift * 0.5);
+
+          ctx.fillStyle = "#fef9c3";
+          ctx.strokeStyle = "#a855f7";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(16, 68, w - 32, 42, 12);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#4c1d95";
+          ctx.font = "bold 12.5px sans-serif";
+          ctx.fillText("✨ 小偵探：熱門不等於真實，先查證！", 28, 94);
         } else {
-          const pulse = 0.55 + 0.45 * Math.sin(t * 5);
-          ctx.fillStyle = `rgba(13, 148, 136, ${0.18 + pulse * 0.22})`;
-          ctx.fillRect(16, 20, w - 32, h - 36);
+          const cx = 62, cy = 62 + bob * 0.7;
+          const pulse = 1 + 0.08 * Math.sin(t * 6);
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.scale(pulse, pulse);
+          ctx.fillStyle = "#ffffff";
+          ctx.strokeStyle = "#14b8a6";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(0, 0, 24, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.font = "26px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("🐼", 0, 9);
+          ctx.restore();
+          ctx.textAlign = "left";
+
+          ctx.fillStyle = "#ffffff";
           ctx.strokeStyle = "#2dd4bf";
-          ctx.lineWidth = 2;
-          ctx.strokeRect(16, 20, w - 32, h - 36);
-          ctx.fillStyle = "#99f6e4";
-          ctx.font = "bold 15px sans-serif";
-          ctx.fillText("🔐 雙重驗證 ＋ 睡眠護眼提醒", 28, 54);
-          ctx.fillStyle = "#f8fafc";
-          ctx.font = "13px sans-serif";
-          ctx.fillText("字幕：不點可疑連結、不裝破解版，睡前離線！", 28, 86);
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(108, 22, w - 122, 80, 14);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#0f766e";
+          ctx.font = "bold 14px sans-serif";
+          ctx.fillText("🔐 安全小盾牌 ＋ 護眼時間！", 122, 50);
+          ctx.fillStyle = "#334155";
+          ctx.font = "bold 12px sans-serif";
+          ctx.fillText("不點怪連結、不裝破解版，", 122, 74);
+          ctx.fillText("睡前放下手機好好休息喔！", 122, 92);
         }
       }
 
@@ -2259,18 +2358,40 @@
     })();
   </script>
 
-  <!-- 獨立瀏覽計數器 -->
+  <!-- 訪客人數 + 瀏覽人次 計數器 -->
   <script>
     (function () {
       const VIEW_COUNT_KEY = "kids_social_view_count_v1";
-      const el = document.getElementById("viewCountText");
-      let count = 0;
+      const VISITOR_COUNT_KEY = "kids_social_visitor_count_v1";
+      const VISITOR_FLAG_KEY = "kids_social_is_counted_visitor_v1";
+      const SESSION_VIEW_KEY = "kids_social_session_viewed_v1";
+
+      const elView = document.getElementById("viewCountText");
+      const elVisitor = document.getElementById("visitorCountText");
+
+      let viewCount = 0;
+      let visitorCount = 0;
+
       try {
-        count = parseInt(localStorage.getItem(VIEW_COUNT_KEY) || "0", 10) || 0;
-        count += 1;
-        localStorage.setItem(VIEW_COUNT_KEY, String(count));
-      } catch (e) { count = 1; }
-      if (el) el.textContent = String(count);
+        // 訪客人數：同一瀏覽器首次造訪 +1
+        visitorCount = parseInt(localStorage.getItem(VISITOR_COUNT_KEY) || "0", 10) || 0;
+        if (!localStorage.getItem(VISITOR_FLAG_KEY)) {
+          visitorCount += 1;
+          localStorage.setItem(VISITOR_FLAG_KEY, "1");
+          localStorage.setItem(VISITOR_COUNT_KEY, String(visitorCount));
+        }
+
+        // 瀏覽人次：每次開啟新分頁/重新載入頁面 +1
+        viewCount = parseInt(localStorage.getItem(VIEW_COUNT_KEY) || "0", 10) || 0;
+        viewCount += 1;
+        localStorage.setItem(VIEW_COUNT_KEY, String(viewCount));
+      } catch (e) {
+        visitorCount = 1;
+        viewCount = 1;
+      }
+
+      if (elVisitor) elVisitor.textContent = String(visitorCount);
+      if (elView) elView.textContent = String(viewCount);
     })();
   </script>
 </body>
